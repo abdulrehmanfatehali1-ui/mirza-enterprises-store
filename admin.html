@@ -1,0 +1,2199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='24' fill='%230f172a'/%3E%3Cpath d='M46 31 V19 C46 16.8 47.8 15 50 15 H70 C72.2 15 74 16.8 74 19 V31' fill='none' stroke='%23f97316' stroke-width='7' stroke-linejoin='round'/%3E%3Cpath d='M31 32 H89 L94 94 H26 Z' fill='none' stroke='%23ffffff' stroke-width='5.5' stroke-linejoin='round'/%3E%3Cpath d='M18 39 H32 L49 62 L66 39 H76 V49 L49 82 L30 57 V88 H18 Z' fill='%23ffffff'/%3E%3Cpath d='M68 39 H102 V49 H79 V58 H98 V67 H79 V77 H102 V88 H68 Z' fill='%23ffffff'/%3E%3Cpath d='M46 79 L65 57 L60 52.5 L75 49 L71.5 64 L67 59.5 L49 82 Z' fill='%23f97316'/%3E%3C/svg%3E" />
+  <title>Mirza Enterprises — Admin Panel</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+          },
+          colors: {
+            navy: {
+              800: '#16243d',
+              900: '#0f172a',
+              950: '#080d1a'
+            },
+            accent: {
+              50: '#fff7ed',
+              100: '#ffedd5',
+              500: '#f97316',
+              600: '#ea580c'
+            },
+            brandTeal: '#0d9488'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =========================================================
+       MOBILE NO-SHAKE & iOS SAFARI STABILITY STYLES
+       ========================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      overflow-x: clip;
+      overscroll-behavior-x: none;
+      -webkit-text-size-adjust: 100%;
+      background-color: #f4f4f6;
+    }
+
+    body {
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f4f4f6;
+      color: #0f172a;
+      overflow-x: hidden;
+      overflow-x: clip;
+      overscroll-behavior-x: none;
+      touch-action: pan-y;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* GPU-promoted fixed bars (prevents jitter/shimmer on iPhone scroll) */
+    .fixed-bar {
+      transform: translate3d(0, 0, 0);
+      -webkit-transform: translate3d(0, 0, 0);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    /* Safe area padding for iPhone notch / home indicator */
+    .pb-safe {
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .main-bottom-pad {
+      padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    @media (min-width: 1024px) {
+      .main-bottom-pad {
+        padding-bottom: 2rem;
+      }
+    }
+
+    /* Prevent iPhone auto-zoom on input focus (requires >= 16px) */
+    @media (max-width: 767px) {
+      input, select, textarea {
+        font-size: 16px !important;
+      }
+    }
+
+    /* Safe inner horizontal scroll for tables / filter strips */
+    .scroll-x-safe {
+      max-width: 100%;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      touch-action: pan-x pan-y;
+    }
+
+    /* Prevent long URLs / Order IDs from forcing horizontal overflow */
+    .break-anywhere {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    /* Subtle scrollbar for desktop */
+    .thin-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .thin-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .thin-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    /* Smooth lightweight fade for modals */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.18s ease-out;
+    }
+
+    /* Upload progress bar shimmer */
+    @keyframes progressPulse {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(250%); }
+    }
+    .upload-bar-anim {
+      animation: progressPulse 1.2s ease-in-out infinite;
+    }
+
+    /* Remove arrows on number inputs where cleaner, keep accessible */
+    input[type="file"]::-webkit-file-upload-button {
+      cursor: pointer;
+    }
+
+    /* Body lock class when a modal or drawer is open */
+    body.modal-open {
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- =========================================================
+       1. INITIAL AUTH LOADING SCREEN (Prevents Login Flash)
+       ========================================================= -->
+  <div id="authLoader" class="fixed inset-0 z-[100] bg-navy-900 flex flex-col items-center justify-center p-6">
+    <div class="w-16 h-16 rounded-2xl bg-white p-1.5 shadow-xl flex items-center justify-center mb-4">
+      <!-- Mirza Enterprises Inline SVG Logo -->
+      <svg viewBox="0 0 120 120" class="w-full h-full" aria-label="Mirza Enterprises Logo">
+        <path d="M46 31 V19 C46 16.8 47.8 15 50 15 H70 C72.2 15 74 16.8 74 19 V31" fill="none" stroke="#e67e00" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M31 32 H89 L94 94 H26 Z" fill="none" stroke="#0b1c2c" stroke-width="5.5" stroke-linejoin="round"/>
+        <path d="M26 94 L39 76 L51 94 Z" fill="#0d9488"/>
+        <path d="M89 32 L91.2 58 L78 44 Z" fill="#e67e00"/>
+        <path d="M26 94 H52" stroke="#0d9488" stroke-width="6"/>
+        <path d="M18 39 H32 L49 62 L66 39 H76 V49 L49 82 L30 57 V88 H18 Z" fill="#0b1c2c"/>
+        <path d="M23 48 L29 56 V84 H23 Z" fill="#0d9488"/>
+        <path d="M68 39 H102 V49 H79 V58 H98 V67 H79 V77 H102 V88 H68 Z" fill="#0b1c2c"/>
+        <rect x="79" y="42" width="21" height="4.5" fill="#0d9488"/>
+        <rect x="79" y="60.5" width="17" height="4.5" fill="#0d9488"/>
+        <rect x="79" y="80" width="21" height="4.5" fill="#0d9488"/>
+        <path d="M43 79 L64 56 L58 51 L78 46 L73 66 L68 61 L48 84 Z" fill="#ffffff"/>
+        <path d="M46 79 L65 57 L60 52.5 L75 49 L71.5 64 L67 59.5 L49 82 Z" fill="#e67e00"/>
+      </svg>
+    </div>
+    <div class="w-7 h-7 rounded-full border-2 border-white/20 border-t-accent-500 animate-spin"></div>
+    <p class="text-xs font-semibold text-slate-300 mt-3 tracking-wide">Loading Admin Panel...</p>
+  </div>
+
+  <!-- =========================================================
+       2. LOGIN SCREEN (Shown Only When Signed Out)
+       ========================================================= -->
+  <div id="loginScreen" class="hidden min-h-screen w-full bg-navy-900 flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-white rounded-3xl shadow-2xl p-6 sm:p-7 animate-fade-up">
+      <!-- Brand Header -->
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-12 h-12 rounded-xl bg-white border border-slate-200 p-1 shrink-0 shadow-sm">
+          <svg viewBox="0 0 120 120" class="w-full h-full" aria-label="Mirza Enterprises Logo">
+            <path d="M46 31 V19 C46 16.8 47.8 15 50 15 H70 C72.2 15 74 16.8 74 19 V31" fill="none" stroke="#e67e00" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M31 32 H89 L94 94 H26 Z" fill="none" stroke="#0b1c2c" stroke-width="5.5" stroke-linejoin="round"/>
+            <path d="M26 94 L39 76 L51 94 Z" fill="#0d9488"/>
+            <path d="M89 32 L91.2 58 L78 44 Z" fill="#e67e00"/>
+            <path d="M26 94 H52" stroke="#0d9488" stroke-width="6"/>
+            <path d="M18 39 H32 L49 62 L66 39 H76 V49 L49 82 L30 57 V88 H18 Z" fill="#0b1c2c"/>
+            <path d="M23 48 L29 56 V84 H23 Z" fill="#0d9488"/>
+            <path d="M68 39 H102 V49 H79 V58 H98 V67 H79 V77 H102 V88 H68 Z" fill="#0b1c2c"/>
+            <rect x="79" y="42" width="21" height="4.5" fill="#0d9488"/>
+            <rect x="79" y="60.5" width="17" height="4.5" fill="#0d9488"/>
+            <rect x="79" y="80" width="21" height="4.5" fill="#0d9488"/>
+            <path d="M43 79 L64 56 L58 51 L78 46 L73 66 L68 61 L48 84 Z" fill="#ffffff"/>
+            <path d="M46 79 L65 57 L60 52.5 L75 49 L71.5 64 L67 59.5 L49 82 Z" fill="#e67e00"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-lg font-extrabold text-navy-900 leading-tight truncate">Mirza Enterprises</h1>
+          <p class="text-xs font-semibold text-accent-600">Admin Panel</p>
+        </div>
+      </div>
+
+      <!-- Error Alert -->
+      <div id="loginError" class="hidden mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium break-anywhere"></div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label for="loginEmail" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Email</label>
+          <input
+            id="loginEmail"
+            type="email"
+            required
+            autocomplete="email"
+            placeholder="admin@example.com"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm text-navy-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-accent-500"
+          />
+        </div>
+
+        <div>
+          <label for="loginPassword" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Password</label>
+          <div class="relative">
+            <input
+              id="loginPassword"
+              type="password"
+              required
+              autocomplete="current-password"
+              placeholder="Enter password"
+              class="w-full pl-3.5 pr-11 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm text-navy-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-accent-500"
+            />
+            <button
+              type="button"
+              id="togglePasswordBtn"
+              aria-label="Show or hide password"
+              class="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 text-slate-500 hover:text-navy-900"
+            >
+              <svg id="eyeIcon" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <button
+          id="loginSubmitBtn"
+          type="submit"
+          class="w-full py-3 rounded-xl bg-accent-500 hover:bg-accent-600 active:scale-[0.99] text-white text-sm font-bold shadow-md transition"
+        >
+          Sign In
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       3. ADMIN DASHBOARD APP (Hidden Until Authenticated)
+       ========================================================= -->
+  <div id="adminApp" class="hidden min-h-screen w-full bg-[#f4f4f6]">
+
+    <!-- SOLID FIXED TOP BAR (Matches User App) -->
+    <header class="fixed top-0 left-0 right-0 lg:left-60 z-30 h-14 bg-navy-900 text-white shadow-md px-3 sm:px-5 flex items-center justify-between gap-2 fixed-bar">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <!-- Mobile Hamburger Button -->
+        <button
+          type="button"
+          id="openSidebarBtn"
+          aria-label="Open menu"
+          class="lg:hidden p-2 -ml-1 rounded-xl hover:bg-white/10 active:bg-white/15 shrink-0"
+        >
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+
+        <!-- Compact Brand Mark on Mobile -->
+        <div class="lg:hidden w-8 h-8 rounded-lg bg-white p-0.5 shrink-0 flex items-center justify-center">
+          <svg viewBox="0 0 120 120" class="w-full h-full" aria-label="ME">
+            <path d="M46 31 V19 C46 16.8 47.8 15 50 15 H70 C72.2 15 74 16.8 74 19 V31" fill="none" stroke="#e67e00" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M31 32 H89 L94 94 H26 Z" fill="none" stroke="#0b1c2c" stroke-width="5.5" stroke-linejoin="round"/>
+            <path d="M26 94 L39 76 L51 94 Z" fill="#0d9488"/>
+            <path d="M89 32 L91.2 58 L78 44 Z" fill="#e67e00"/>
+            <path d="M26 94 H52" stroke="#0d9488" stroke-width="6"/>
+            <path d="M18 39 H32 L49 62 L66 39 H76 V49 L49 82 L30 57 V88 H18 Z" fill="#0b1c2c"/>
+            <path d="M23 48 L29 56 V84 H23 Z" fill="#0d9488"/>
+            <path d="M68 39 H102 V49 H79 V58 H98 V67 H79 V77 H102 V88 H68 Z" fill="#0b1c2c"/>
+            <rect x="79" y="42" width="21" height="4.5" fill="#0d9488"/>
+            <rect x="79" y="60.5" width="17" height="4.5" fill="#0d9488"/>
+            <rect x="79" y="80" width="21" height="4.5" fill="#0d9488"/>
+            <path d="M43 79 L64 56 L58 51 L78 46 L73 66 L68 61 L48 84 Z" fill="#ffffff"/>
+            <path d="M46 79 L65 57 L60 52.5 L75 49 L71.5 64 L67 59.5 L49 82 Z" fill="#e67e00"/>
+          </svg>
+        </div>
+
+        <h1 id="pageTitle" class="text-base sm:text-lg font-extrabold truncate">Overview</h1>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Quick Add Product Button -->
+        <button
+          type="button"
+          id="headerAddBtn"
+          class="px-3 py-1.5 rounded-xl bg-accent-500 hover:bg-accent-600 active:scale-95 text-white text-xs font-bold flex items-center gap-1 transition"
+        >
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+          <span>Add</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- MOBILE SIDEBAR BACKDROP (Hidden When Closed) -->
+    <div id="sidebarBackdrop" class="hidden fixed inset-0 z-40 bg-black/55 touch-none lg:hidden"></div>
+
+    <!-- SIDEBAR (Solid Fixed Drawer on Mobile, Sticky Column on Desktop) -->
+    <aside
+      id="sidebar"
+      class="hidden lg:flex fixed top-0 left-0 bottom-0 z-50 w-60 bg-navy-900 text-slate-300 flex-col border-r border-white/10 fixed-bar"
+    >
+      <!-- Sidebar Brand -->
+      <div class="h-14 px-4 border-b border-white/10 flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 rounded-lg bg-white p-0.5 shrink-0">
+            <svg viewBox="0 0 120 120" class="w-full h-full" aria-label="Mirza Enterprises">
+              <path d="M46 31 V19 C46 16.8 47.8 15 50 15 H70 C72.2 15 74 16.8 74 19 V31" fill="none" stroke="#e67e00" stroke-width="7" stroke-linejoin="round"/>
+              <path d="M31 32 H89 L94 94 H26 Z" fill="none" stroke="#0b1c2c" stroke-width="5.5" stroke-linejoin="round"/>
+              <path d="M26 94 L39 76 L51 94 Z" fill="#0d9488"/>
+              <path d="M89 32 L91.2 58 L78 44 Z" fill="#e67e00"/>
+              <path d="M26 94 H52" stroke="#0d9488" stroke-width="6"/>
+              <path d="M18 39 H32 L49 62 L66 39 H76 V49 L49 82 L30 57 V88 H18 Z" fill="#0b1c2c"/>
+              <path d="M23 48 L29 56 V84 H23 Z" fill="#0d9488"/>
+              <path d="M68 39 H102 V49 H79 V58 H98 V67 H79 V77 H102 V88 H68 Z" fill="#0b1c2c"/>
+              <rect x="79" y="42" width="21" height="4.5" fill="#0d9488"/>
+              <rect x="79" y="60.5" width="17" height="4.5" fill="#0d9488"/>
+              <rect x="79" y="80" width="21" height="4.5" fill="#0d9488"/>
+              <path d="M43 79 L64 56 L58 51 L78 46 L73 66 L68 61 L48 84 Z" fill="#ffffff"/>
+              <path d="M46 79 L65 57 L60 52.5 L75 49 L71.5 64 L67 59.5 L49 82 Z" fill="#e67e00"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <p class="text-sm font-extrabold text-white leading-tight truncate">MIRZA</p>
+            <p class="text-[10px] font-bold text-accent-500 tracking-wider uppercase truncate">Admin</p>
+          </div>
+        </div>
+        <button type="button" id="closeSidebarBtn" class="lg:hidden p-1.5 rounded-lg hover:bg-white/10 text-slate-300" aria-label="Close menu">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="flex-1 p-3 space-y-1 overflow-y-auto thin-scroll">
+        <button type="button" data-tab="overview" class="side-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
+          <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+          <span>Overview</span>
+        </button>
+
+        <button type="button" data-tab="products" class="side-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
+          <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+          </svg>
+          <span>Products</span>
+          <span id="sideProdCount" class="ml-auto text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/10 text-slate-200">0</span>
+        </button>
+
+        <button type="button" data-tab="categories" class="side-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
+          <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+          </svg>
+          <span>Categories</span>
+          <span id="sideCatCount" class="ml-auto text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/10 text-slate-200">0</span>
+        </button>
+
+        <button type="button" data-tab="orders" class="side-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
+          <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+          </svg>
+          <span>Orders</span>
+          <span id="sidePendingBadge" class="hidden ml-auto text-[11px] font-bold px-2 py-0.5 rounded-full bg-accent-500 text-white">0</span>
+        </button>
+
+        <div class="pt-3 mt-3 border-t border-white/10">
+          <a href="./index.html" target="_blank" rel="noopener" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:bg-white/10 hover:text-white transition">
+            <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+            <span>Open Storefront</span>
+          </a>
+        </div>
+      </nav>
+
+      <!-- Account Footer -->
+      <div class="p-3 border-t border-white/10 shrink-0 pb-safe">
+        <p id="adminEmailLabel" class="text-[11px] text-slate-400 truncate px-2 mb-2"></p>
+        <button
+          type="button"
+          id="logoutBtn"
+          class="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-white/10 hover:bg-red-600 text-white text-xs font-bold transition"
+        >
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+          </svg>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT WORKSPACE -->
+    <main class="lg:ml-60 pt-[68px] main-bottom-pad px-3 sm:px-6 max-w-full min-w-0">
+      <div class="max-w-6xl mx-auto w-full min-w-0 space-y-4">
+
+        <!-- Live Connection / DB Error Banner -->
+        <div id="dbErrorBanner" class="hidden p-3 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold break-anywhere"></div>
+
+        <!-- ==================== TAB: OVERVIEW ==================== -->
+        <section id="tab-overview" class="tab-panel space-y-4 min-w-0">
+          <!-- 4 Compact KPI Cards -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
+            <button type="button" data-goto="products" class="text-left bg-white rounded-2xl p-3.5 sm:p-4 border border-slate-200 shadow-sm hover:border-accent-500 transition min-w-0">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 truncate">Products</p>
+              <p id="statProducts" class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-1">0</p>
+            </button>
+
+            <button type="button" data-goto="categories" class="text-left bg-white rounded-2xl p-3.5 sm:p-4 border border-slate-200 shadow-sm hover:border-accent-500 transition min-w-0">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 truncate">Categories</p>
+              <p id="statCategories" class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-1">0</p>
+            </button>
+
+            <button type="button" data-goto="orders" class="text-left bg-white rounded-2xl p-3.5 sm:p-4 border border-slate-200 shadow-sm hover:border-accent-500 transition min-w-0">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 truncate">Total Orders</p>
+              <p id="statOrders" class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-1">0</p>
+            </button>
+
+            <button type="button" data-goto="orders" data-filter="Pending" class="text-left bg-accent-50 rounded-2xl p-3.5 sm:p-4 border border-accent-100 shadow-sm hover:border-accent-500 transition min-w-0">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-accent-600 truncate">Pending</p>
+              <p id="statPending" class="text-2xl sm:text-3xl font-extrabold text-accent-600 mt-1">0</p>
+            </button>
+          </div>
+
+          <!-- Compact Quick Actions -->
+          <div class="grid grid-cols-2 gap-2.5 sm:flex sm:gap-3">
+            <button type="button" id="quickAddProdBtn" class="py-2.5 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition">
+              <span>+ New Product</span>
+            </button>
+            <button type="button" data-goto="categories" class="py-2.5 px-4 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-navy-900 text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition">
+              <span>+ New Category</span>
+            </button>
+          </div>
+
+          <!-- Recent Orders Card -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden min-w-0">
+            <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between gap-2">
+              <h2 class="text-sm font-extrabold text-navy-900">Recent Orders</h2>
+              <button type="button" data-goto="orders" class="text-xs font-bold text-accent-600 hover:text-accent-500">View All →</button>
+            </div>
+            <div id="recentOrdersBox" class="divide-y divide-slate-100"></div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB: PRODUCTS ==================== -->
+        <section id="tab-products" class="hidden tab-panel space-y-3 min-w-0">
+          <!-- Search & Filter Bar -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-3 shadow-sm flex flex-col sm:flex-row gap-2.5">
+            <div class="relative flex-1 min-w-0">
+              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+              </svg>
+              <input
+                id="prodSearchInput"
+                type="search"
+                placeholder="Search products..."
+                class="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-accent-500"
+              />
+            </div>
+
+            <div class="flex gap-2">
+              <select
+                id="prodFilterCategory"
+                class="flex-1 sm:w-44 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-accent-500"
+              >
+                <option value="ALL">All Categories</option>
+              </select>
+
+              <button
+                type="button"
+                id="productsAddBtn"
+                class="px-3.5 py-2 rounded-xl bg-accent-500 hover:bg-accent-600 text-white text-xs sm:text-sm font-bold shrink-0"
+              >
+                + Product
+              </button>
+            </div>
+          </div>
+
+          <!-- Products List Container -->
+          <div id="productsListBox" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden min-w-0"></div>
+        </section>
+
+        <!-- ==================== TAB: CATEGORIES ==================== -->
+        <section id="tab-categories" class="hidden tab-panel space-y-3 min-w-0">
+          <!-- Add Category Card -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+            <h2 class="text-sm font-extrabold text-navy-900">Add Category</h2>
+            <form id="categoryForm" class="space-y-2.5">
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input
+                  id="catNameInput"
+                  type="text"
+                  required
+                  maxlength="60"
+                  placeholder="Category name (e.g., Jackets)"
+                  class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-accent-500"
+                />
+                <input
+                  id="catDescInput"
+                  type="text"
+                  maxlength="120"
+                  placeholder="Short description (optional)"
+                  class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-accent-500"
+                />
+                <button
+                  id="addCatBtn"
+                  type="submit"
+                  class="px-5 py-2.5 rounded-xl bg-accent-500 hover:bg-accent-600 text-white text-sm font-bold shrink-0"
+                >
+                  Add
+                </button>
+              </div>
+            </form>
+
+            <!-- Shown ONLY when database has 0 categories (never auto-inserted) -->
+            <div id="catSuggestionsBox" class="hidden pt-2 border-t border-slate-100">
+              <p class="text-[11px] font-semibold text-slate-500 mb-2">Tap to add common categories:</p>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" data-suggest-cat="Tracksuits" class="suggest-cat px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-accent-100 hover:text-accent-600 text-xs font-bold">+ Tracksuits</button>
+                <button type="button" data-suggest-cat="Jackets" class="suggest-cat px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-accent-100 hover:text-accent-600 text-xs font-bold">+ Jackets</button>
+                <button type="button" data-suggest-cat="Bike Rider Jackets" class="suggest-cat px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-accent-100 hover:text-accent-600 text-xs font-bold">+ Bike Rider Jackets</button>
+                <button type="button" data-suggest-cat="Sports Wear" class="suggest-cat px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-accent-100 hover:text-accent-600 text-xs font-bold">+ Sports Wear</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Saved Categories Grid -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm min-w-0">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-extrabold text-navy-900">Saved Categories</h3>
+              <span id="catTotalBadge" class="text-xs font-bold text-slate-500">0</span>
+            </div>
+            <div id="categoriesListBox" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB: ORDERS ==================== -->
+        <section id="tab-orders" class="hidden tab-panel space-y-3 min-w-0">
+          <!-- Order Search & Status Filter -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-3 shadow-sm flex flex-col sm:flex-row gap-2.5">
+            <div class="relative flex-1 min-w-0">
+              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+              </svg>
+              <input
+                id="orderSearchInput"
+                type="search"
+                placeholder="Search order ID, name, phone..."
+                class="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-accent-500"
+              />
+            </div>
+
+            <select
+              id="orderStatusFilter"
+              class="sm:w-44 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-accent-500"
+            >
+              <option value="ALL">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Confirmed">Confirmed</option>
+              <option value="Shipped">Shipped</option>
+              <option value="Delivered">Delivered</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </div>
+
+          <!-- Orders List -->
+          <div id="ordersListBox" class="space-y-3 min-w-0"></div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- SOLID FIXED MOBILE BOTTOM NAVIGATION BAR (Matches User App) -->
+    <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-white border-t border-slate-200 shadow-[0_-2px_10px_rgba(0,0,0,0.06)] pb-safe fixed-bar">
+      <div class="h-14 grid grid-cols-4 items-center">
+        <button type="button" data-tab="overview" class="bottom-nav-btn h-full flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+          <span>Home</span>
+        </button>
+
+        <button type="button" data-tab="products" class="bottom-nav-btn h-full flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+          </svg>
+          <span>Products</span>
+        </button>
+
+        <button type="button" data-tab="categories" class="bottom-nav-btn h-full flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+          </svg>
+          <span>Categories</span>
+        </button>
+
+        <button type="button" data-tab="orders" class="bottom-nav-btn relative h-full flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold">
+          <div class="relative">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+            </svg>
+            <span id="bottomPendingBadge" class="hidden absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-accent-500 text-white text-[9px] font-bold flex items-center justify-center leading-none">0</span>
+          </div>
+          <span>Orders</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- =========================================================
+       4. ADD / EDIT PRODUCT MODAL
+       ========================================================= -->
+  <div id="productModal" class="hidden fixed inset-0 z-[60] flex items-end sm:items-center justify-center sm:p-4" role="dialog" aria-modal="true" aria-labelledby="prodModalTitle">
+    <div id="prodModalBackdrop" class="fixed inset-0 bg-black/60 touch-none"></div>
+
+    <div class="relative z-10 bg-white w-full sm:max-w-2xl rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[92vh] flex flex-col overflow-hidden animate-fade-up">
+      <!-- Modal Header -->
+      <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between shrink-0 bg-white">
+        <h3 id="prodModalTitle" class="text-base sm:text-lg font-extrabold text-navy-900">Add Product</h3>
+        <button type="button" id="closeProdModalBtn" aria-label="Close" class="p-1.5 rounded-xl hover:bg-slate-100 text-slate-500">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Scrollable Form Body -->
+      <form id="productForm" class="flex-1 overflow-y-auto overflow-x-hidden p-4 sm:p-5 space-y-4 thin-scroll" novalidate>
+        <input id="editProdId" type="hidden" />
+
+        <!-- Inline Error Alert -->
+        <div id="prodModalError" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold break-anywhere"></div>
+
+        <!-- Title -->
+        <div>
+          <label for="prodTitle" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Title *</label>
+          <input
+            id="prodTitle"
+            type="text"
+            required
+            maxlength="120"
+            placeholder="e.g., Leather Bike Rider Jacket"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-accent-500"
+          />
+        </div>
+
+        <!-- Category Dropdown + Quick Inline Add -->
+        <div class="space-y-2">
+          <label for="prodCategory" class="block text-xs font-bold uppercase tracking-wider text-slate-600">Category *</label>
+          <select
+            id="prodCategory"
+            required
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-accent-500"
+          >
+            <option value="">Select Category</option>
+          </select>
+
+          <div class="flex gap-2">
+            <input
+              id="quickCatInput"
+              type="text"
+              maxlength="60"
+              placeholder="Or type new category..."
+              class="flex-1 px-3 py-2 rounded-xl border border-dashed border-slate-300 bg-slate-50 text-xs focus:bg-white focus:outline-none focus:border-accent-500"
+            />
+            <button
+              type="button"
+              id="quickCatAddBtn"
+              class="px-3.5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold shrink-0"
+            >
+              + Add
+            </button>
+          </div>
+        </div>
+
+        <!-- Currency & Prices -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div>
+            <label for="prodCurrency" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Currency</label>
+            <select id="prodCurrency" class="w-full px-2.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-accent-500">
+              <option value="PKR">PKR (Rs)</option>
+              <option value="USD">USD ($)</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="GBP">GBP (£)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="prodPrice" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Unit Price *</label>
+            <input id="prodPrice" type="number" step="0.01" min="0" required placeholder="0" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-accent-500" />
+          </div>
+
+          <div>
+            <label for="prodBulkPrice" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Bulk Price</label>
+            <input id="prodBulkPrice" type="number" step="0.01" min="0" placeholder="Optional" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-accent-500" />
+          </div>
+
+          <div>
+            <label for="prodMinBulk" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Min Bulk</label>
+            <input id="prodMinBulk" type="number" min="1" value="50" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-accent-500" />
+          </div>
+        </div>
+
+        <!-- Sizes -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Available Sizes</label>
+          <div id="sizeChipsBox" class="flex flex-wrap gap-2 mb-2"></div>
+          <div class="flex gap-2">
+            <input id="customSizeInput" type="text" maxlength="12" placeholder="Custom size (e.g., 3XL)" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-accent-500" />
+            <button type="button" id="addSizeBtn" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 text-xs font-bold shrink-0">Add</button>
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div>
+          <label for="prodDesc" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Description</label>
+          <textarea
+            id="prodDesc"
+            rows="3"
+            placeholder="Material, quality, custom logo options..."
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-accent-500 resize-none"
+          ></textarea>
+        </div>
+
+        <!-- iPHONE-SAFE IMAGE UPLOAD (ImgBB) -->
+        <div class="space-y-2.5">
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600">Product Image * <span class="font-normal normal-case text-slate-400">(1:1 square best)</span></label>
+
+          <!-- Full-Area Direct Tap Input Overlay (Critical fix for iPhone Safari & WebView) -->
+          <div
+            id="imageDropzone"
+            class="relative border-2 border-dashed border-slate-300 hover:border-accent-500 rounded-2xl bg-slate-50 p-4 text-center transition overflow-hidden"
+          >
+            <input
+              id="prodImageFile"
+              type="file"
+              accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/*"
+              class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-20"
+              aria-label="Choose product image"
+            />
+            <div class="pointer-events-none relative z-10 flex flex-col items-center justify-center py-1">
+              <div class="w-10 h-10 rounded-full bg-white border border-slate-200 flex items-center justify-center text-accent-500 mb-2 shadow-sm">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <p class="text-sm font-bold text-navy-900">Tap to Choose Photo</p>
+              <p class="text-[11px] text-slate-500 mt-0.5">JPG, PNG, WEBP, HEIC (auto-compressed)</p>
+            </div>
+          </div>
+
+          <!-- Upload Progress Indicator -->
+          <div id="uploadProgressWrap" class="hidden space-y-1">
+            <div class="w-full h-1.5 rounded-full bg-slate-200 overflow-hidden">
+              <div class="w-2/5 h-full bg-accent-500 rounded-full upload-bar-anim"></div>
+            </div>
+            <p id="uploadStatusText" class="text-xs font-semibold text-blue-600"></p>
+          </div>
+          <p id="uploadDoneText" class="hidden text-xs font-semibold"></p>
+
+          <!-- Preview Card (Uncropped object-contain) -->
+          <div id="imgPreviewCard" class="hidden flex items-center gap-3 p-2.5 rounded-xl border border-slate-200 bg-slate-50">
+            <div class="w-16 h-16 rounded-lg bg-white border border-slate-200 overflow-hidden shrink-0 p-0.5 flex items-center justify-center">
+              <img id="imgPreview" src="" alt="Preview" class="w-full h-full object-contain" />
+            </div>
+            <div class="flex-1 min-w-0">
+              <p class="text-xs font-bold text-emerald-700">Image Ready</p>
+              <p id="imgPreviewUrl" class="text-[10px] text-slate-500 truncate"></p>
+            </div>
+            <button type="button" id="removeImgBtn" class="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold shrink-0">Remove</button>
+          </div>
+
+          <!-- Direct URL Fallback -->
+          <input
+            id="prodImageUrl"
+            type="url"
+            placeholder="Or paste direct image URL (https://...)"
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-accent-500"
+          />
+        </div>
+
+        <!-- Toggles -->
+        <div class="flex flex-wrap items-center gap-5 pt-1">
+          <label class="inline-flex items-center gap-2 text-sm font-semibold text-navy-900 cursor-pointer">
+            <input id="prodInStock" type="checkbox" checked class="w-4 h-4 accent-accent-500 rounded" />
+            <span>In Stock</span>
+          </label>
+          <label class="inline-flex items-center gap-2 text-sm font-semibold text-navy-900 cursor-pointer">
+            <input id="prodFeatured" type="checkbox" class="w-4 h-4 accent-accent-500 rounded" />
+            <span>Featured</span>
+          </label>
+        </div>
+
+        <!-- Modal Footer Actions (Inside Form for Enter-Key Submit, Sticky Bottom) -->
+        <div class="sticky -bottom-4 sm:-bottom-5 -mx-4 sm:-mx-5 px-4 sm:px-5 py-3 bg-white border-t border-slate-200 flex gap-2.5 pb-safe">
+          <button type="button" id="cancelProdBtn" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-bold">Cancel</button>
+          <button type="submit" id="saveProdBtn" class="flex-1 py-2.5 rounded-xl bg-accent-500 hover:bg-accent-600 text-white text-sm font-bold">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       5. EDIT CATEGORY MODAL
+       ========================================================= -->
+  <div id="editCatModal" class="hidden fixed inset-0 z-[70] flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div id="editCatBackdrop" class="fixed inset-0 bg-black/60 touch-none"></div>
+    <div class="relative z-10 bg-white w-full max-w-sm rounded-3xl shadow-2xl p-5 space-y-4 animate-fade-up">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-navy-900">Edit Category</h3>
+        <button type="button" id="closeEditCatBtn" class="p-1.5 rounded-xl hover:bg-slate-100 text-slate-500">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <form id="editCatForm" class="space-y-3">
+        <input id="editCatId" type="hidden" />
+        <input id="editCatOldName" type="hidden" />
+        <div>
+          <label for="editCatName" class="block text-xs font-bold uppercase text-slate-600 mb-1">Name *</label>
+          <input id="editCatName" type="text" required maxlength="60" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-accent-500" />
+        </div>
+        <div>
+          <label for="editCatDesc" class="block text-xs font-bold uppercase text-slate-600 mb-1">Description</label>
+          <input id="editCatDesc" type="text" maxlength="120" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-accent-500" />
+        </div>
+        <div class="flex gap-2 pt-1">
+          <button type="button" id="cancelEditCatBtn" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-sm font-bold">Cancel</button>
+          <button type="submit" id="saveEditCatBtn" class="flex-1 py-2.5 rounded-xl bg-accent-500 hover:bg-accent-600 text-white text-sm font-bold">Update</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       6. CUSTOM CONFIRM MODAL (No alert/confirm!)
+       ========================================================= -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-[80] flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div id="confirmBackdrop" class="fixed inset-0 bg-black/60 touch-none"></div>
+    <div class="relative z-10 bg-white w-full max-w-xs sm:max-w-sm rounded-3xl shadow-2xl p-5 animate-fade-up">
+      <h3 id="confirmTitle" class="text-base font-extrabold text-navy-900">Confirm Delete</h3>
+      <p id="confirmMessage" class="text-xs sm:text-sm text-slate-600 mt-1.5 break-anywhere"></p>
+      <div class="flex gap-2.5 mt-5">
+        <button type="button" id="confirmCancelBtn" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-bold">Cancel</button>
+        <button type="button" id="confirmOkBtn" class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-bold">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       7. TOAST NOTIFICATION (Hidden When Inactive)
+       ========================================================= -->
+  <div id="toast" class="hidden fixed bottom-[4.5rem] lg:bottom-6 left-1/2 -translate-x-1/2 z-[90] w-[calc(100%-2rem)] max-w-sm pointer-events-none">
+    <div id="toastContent" class="px-4 py-2.5 rounded-2xl shadow-xl text-xs sm:text-sm font-semibold text-center break-anywhere"></div>
+  </div>
+
+  <!-- =========================================================
+       8. FIREBASE v10.12.5 MODULAR APP SCRIPT
+       ========================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+    import {
+      getDatabase,
+      ref,
+      onValue,
+      push,
+      set,
+      update,
+      remove
+    } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
+
+    // ----- Configuration -----
+    const firebaseConfig = {
+      apiKey: "AIzaSyAlaD4slvo9ChHnjJpVafo3GQiGMgxijMg",
+      authDomain: "best-images-9d416.firebaseapp.com",
+      databaseURL: "https://best-images-9d416-default-rtdb.firebaseio.com",
+      projectId: "best-images-9d416",
+      storageBucket: "best-images-9d416.firebasestorage.app",
+      messagingSenderId: "280900488297",
+      appId: "1:280900488297:web:f7e2582e19ccfdc502e6f8"
+    };
+
+    // SECURITY WARNING: For production, avoid exposing API keys in client-side HTML.
+    // Move ImgBB uploads behind a Cloudflare Worker / Firebase Cloud Function proxy and rotate this key.
+    const IMGBB_API_KEY = "3fd88cc5d866ae088a56843cc3533035";
+    const FALLBACK_IMG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" fill="#f8fafc"/><path d="M32 82l18-20 14 15 12-13 14 18H32z" fill="#cbd5e1"/><circle cx="44" cy="46" r="8" fill="#cbd5e1"/></svg>`
+    );
+    window.__ME_FALLBACK_IMG__ = FALLBACK_IMG;
+    const ORDER_STATUSES = ["Pending", "Confirmed", "Shipped", "Delivered", "Cancelled"];
+    const DEFAULT_SIZES = ["S", "M", "L", "XL", "XXL"];
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+
+    // ----- App State -----
+    let categoriesData = {};
+    let productsData = {};
+    let ordersData = {};
+    let dbUnsubscribers = [];
+    let currentTab = "overview";
+    let sizeOptions = [...DEFAULT_SIZES];
+    let selectedSizes = new Set(DEFAULT_SIZES);
+    let isUploadingImage = false;
+    let confirmAction = null;
+    let toastTimer = null;
+
+    // ----- Helpers -----
+    const $ = (id) => document.getElementById(id);
+
+    function escapeHtml(val) {
+      return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // Safe URL sanitizer to prevent javascript: injection
+    function safeUrl(url) {
+      const str = String(url ?? "").trim();
+      if (!str) return "";
+      if (/^https?:\/\//i.test(str) || str.startsWith("./") || str.startsWith("/")) return str;
+      return "";
+    }
+
+    function formatCurrency(amount, currency = "PKR") {
+      const num = Number(amount || 0);
+      const formatted = Number.isInteger(num) ? num.toLocaleString() : num.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const symbols = { USD: "$", PKR: "Rs ", EUR: "€", GBP: "£" };
+      const prefix = symbols[currency] || (currency + " ");
+      return prefix + formatted;
+    }
+
+    function formatDate(ts) {
+      if (!ts) return "—";
+      try {
+        return new Date(ts).toLocaleString(undefined, {
+          day: "2-digit", month: "short", year: "numeric",
+          hour: "2-digit", minute: "2-digit"
+        });
+      } catch {
+        return "—";
+      }
+    }
+
+    function statusBadgeClass(status) {
+      switch (status) {
+        case "Confirmed": return "bg-blue-50 text-blue-700 border-blue-200";
+        case "Shipped": return "bg-indigo-50 text-indigo-700 border-indigo-200";
+        case "Delivered": return "bg-emerald-50 text-emerald-700 border-emerald-200";
+        case "Cancelled": return "bg-red-50 text-red-700 border-red-200";
+        default: return "bg-amber-50 text-amber-700 border-amber-200";
+      }
+    }
+
+    // Toast Notification
+    function showToast(msg, type = "success") {
+      const styles = {
+        success: "bg-emerald-600 text-white",
+        error: "bg-red-600 text-white",
+        info: "bg-navy-900 text-white"
+      };
+      $("toastContent").className = `px-4 py-2.5 rounded-2xl shadow-xl text-xs sm:text-sm font-semibold text-center break-anywhere ${styles[type] || styles.info}`;
+      $("toastContent").textContent = msg;
+      $("toast").classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => $("toast").classList.add("hidden"), 2800);
+    }
+
+    // Clipboard copy (modern API with iframe-safe fallback)
+    async function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast("Copied!", "info");
+          return;
+        } catch {
+          // Fall through to legacy textarea fallback
+        }
+      }
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(ok ? "Copied!" : "Copy failed", ok ? "info" : "error");
+      } catch {
+        showToast("Copy failed", "error");
+      }
+    }
+
+    // Scroll lock helper when modals/drawers open
+    function syncBodyLock() {
+      const anyOpen =
+        !$("productModal").classList.contains("hidden") ||
+        !$("editCatModal").classList.contains("hidden") ||
+        !$("confirmModal").classList.contains("hidden") ||
+        !$("sidebarBackdrop").classList.contains("hidden");
+      document.body.classList.toggle("modal-open", anyOpen);
+    }
+
+    // Custom Confirm Modal (No alert/confirm!)
+    function openConfirm(title, message, onConfirm) {
+      $("confirmTitle").textContent = title;
+      $("confirmMessage").textContent = message;
+      confirmAction = onConfirm;
+      $("confirmModal").classList.remove("hidden");
+      syncBodyLock();
+    }
+
+    function closeConfirm() {
+      $("confirmModal").classList.add("hidden");
+      $("confirmOkBtn").disabled = false;
+      $("confirmOkBtn").textContent = "Delete";
+      confirmAction = null;
+      syncBodyLock();
+    }
+
+    $("confirmCancelBtn").addEventListener("click", closeConfirm);
+    $("confirmBackdrop").addEventListener("click", closeConfirm);
+    $("confirmOkBtn").addEventListener("click", async () => {
+      if (!confirmAction) return;
+      const btn = $("confirmOkBtn");
+      btn.disabled = true;
+      btn.textContent = "Deleting...";
+      try {
+        await confirmAction();
+      } finally {
+        closeConfirm();
+      }
+    });
+
+    // ----- Data Normalization Helpers (Compatible with index.html) -----
+    function getCategoryList() {
+      return Object.entries(categoriesData)
+        .map(([id, raw]) => {
+          if (typeof raw === "string") return { id, name: raw.trim(), description: "", createdAt: 0 };
+          return {
+            id,
+            name: String(raw?.name || "").trim(),
+            description: String(raw?.description || "").trim(),
+            createdAt: Number(raw?.createdAt || 0)
+          };
+        })
+        .filter(c => c.name)
+        .sort((a, b) => a.name.localeCompare(b.name));
+    }
+
+    function getProductList() {
+      return Object.entries(productsData)
+        .map(([id, p]) => ({
+          id,
+          title: String(p?.title || "Untitled").trim(),
+          category: String(p?.category || "Uncategorized").trim(),
+          currency: String(p?.currency || "PKR"),
+          price: Number(p?.price || 0),
+          bulkPrice: p?.bulkPrice !== null && p?.bulkPrice !== undefined && p?.bulkPrice !== "" ? Number(p.bulkPrice) : null,
+          minBulkQty: Number(p?.minBulkQty || 50),
+          sizes: Array.isArray(p?.sizes) ? p.sizes.filter(Boolean) : DEFAULT_SIZES,
+          description: String(p?.description || ""),
+          image: safeUrl(p?.image || p?.imageUrl || ""),
+          inStock: p?.inStock !== false,
+          featured: Boolean(p?.featured),
+          createdAt: Number(p?.createdAt || 0),
+          updatedAt: Number(p?.updatedAt || 0)
+        }))
+        .sort((a, b) => (b.updatedAt || b.createdAt) - (a.updatedAt || a.createdAt));
+    }
+
+    function getOrderList() {
+      return Object.entries(ordersData)
+        .map(([id, o]) => {
+          const cust = o?.customer && typeof o.customer === "object" ? o.customer : {};
+          const rawItems = Array.isArray(o?.items) ? o.items : (o?.items && typeof o.items === "object" ? Object.values(o.items) : []);
+          const items = rawItems.map(it => ({
+            title: String(it?.title || "Item"),
+            size: String(it?.size || "—"),
+            orderType: String(it?.orderType || "Short"),
+            quantity: Number(it?.quantity || it?.qty || 1),
+            price: Number(it?.price || it?.unitPrice || 0),
+            currency: String(it?.currency || o?.currency || "PKR"),
+            notes: String(it?.notes || "")
+          }));
+          const computedPieces = items.reduce((s, it) => s + it.quantity, 0);
+          const totalDisplay =
+            o?.totalDisplay ||
+            o?.grandTotalDisplay ||
+            (o?.grandTotal !== undefined ? formatCurrency(o.grandTotal, o?.currency || items[0]?.currency || "PKR") : null) ||
+            (o?.total !== undefined ? (typeof o.total === "number" ? formatCurrency(o.total, o?.currency || items[0]?.currency || "PKR") : String(o.total)) : "—");
+
+          return {
+            id,
+            orderId: String(o?.orderId || id),
+            status: ORDER_STATUSES.includes(o?.status) ? o.status : "Pending",
+            timestamp: Number(o?.timestamp || o?.createdAt || 0),
+            fullName: String(cust.fullName || o?.customerName || o?.fullName || "Customer"),
+            email: String(cust.email || o?.email || ""),
+            phone: String(cust.phone || o?.phone || ""),
+            country: String(cust.country || o?.country || ""),
+            city: String(cust.city || o?.city || ""),
+            address: String(cust.address || o?.address || ""),
+            notes: String(cust.notes || o?.notes || ""),
+            items,
+            totalPieces: Number(o?.totalPieces || computedPieces),
+            totalDisplay: String(totalDisplay)
+          };
+        })
+        .sort((a, b) => b.timestamp - a.timestamp);
+    }
+
+    // ----- Authentication -----
+    function humanAuthError(err) {
+      const code = err?.code || "";
+      if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found") {
+        return "Invalid email or password.";
+      }
+      if (code === "auth/invalid-email") return "Please enter a valid email address.";
+      if (code === "auth/unauthorized-domain") {
+        return "This domain is not authorized in Firebase Auth → Settings → Authorized domains.";
+      }
+      if (code === "auth/too-many-requests") return "Too many attempts. Wait a minute and try again.";
+      if (code === "auth/network-request-failed") return "Network error. Check your internet connection.";
+      return err?.message || "Login failed.";
+    }
+
+    $("togglePasswordBtn").addEventListener("click", () => {
+      const input = $("loginPassword");
+      input.type = input.type === "password" ? "text" : "password";
+    });
+
+    $("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $("loginError").classList.add("hidden");
+      const email = $("loginEmail").value.trim();
+      const pass = $("loginPassword").value;
+      const btn = $("loginSubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "Signing in...";
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+        showToast("Welcome back!");
+      } catch (err) {
+        $("loginError").textContent = humanAuthError(err);
+        $("loginError").classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Sign In";
+      }
+    });
+
+    $("logoutBtn").addEventListener("click", async () => {
+      closeMobileSidebar();
+      try {
+        await signOut(auth);
+        showToast("Logged out", "info");
+      } catch (err) {
+        showToast("Logout error: " + err.message, "error");
+      }
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      $("authLoader").classList.add("hidden");
+      if (user) {
+        $("loginScreen").classList.add("hidden");
+        $("adminApp").classList.remove("hidden");
+        $("adminEmailLabel").textContent = user.email || "";
+        startRealtimeListeners();
+        switchTab(currentTab);
+      } else {
+        stopRealtimeListeners();
+        $("adminApp").classList.add("hidden");
+        $("loginScreen").classList.remove("hidden");
+        categoriesData = {};
+        productsData = {};
+        ordersData = {};
+      }
+    });
+
+    // ----- Realtime Database Listeners (With Clean Detach on Logout) -----
+    function stopRealtimeListeners() {
+      dbUnsubscribers.forEach(unsub => {
+        try { unsub(); } catch {}
+      });
+      dbUnsubscribers = [];
+      $("dbErrorBanner").classList.add("hidden");
+    }
+
+    function showDbError(label, err) {
+      const box = $("dbErrorBanner");
+      box.textContent = `${label} error: ${err?.message || "Permission denied or network issue"}`;
+      box.classList.remove("hidden");
+    }
+
+    function startRealtimeListeners() {
+      stopRealtimeListeners();
+
+      dbUnsubscribers.push(onValue(ref(db, "categories"), (snap) => {
+        categoriesData = snap.val() || {};
+        renderCategories();
+        populateCategorySelects();
+        renderStats();
+        renderProducts();
+      }, (err) => showDbError("Categories", err)));
+
+      dbUnsubscribers.push(onValue(ref(db, "products"), (snap) => {
+        productsData = snap.val() || {};
+        renderProducts();
+        renderCategories();
+        renderStats();
+      }, (err) => showDbError("Products", err)));
+
+      dbUnsubscribers.push(onValue(ref(db, "orders"), (snap) => {
+        ordersData = snap.val() || {};
+        renderOrders();
+        renderStats();
+      }, (err) => showDbError("Orders", err)));
+    }
+
+    // ----- Sidebar & Navigation -----
+    function openMobileSidebar() {
+      $("sidebar").classList.remove("hidden");
+      $("sidebar").classList.add("flex");
+      $("sidebarBackdrop").classList.remove("hidden");
+      syncBodyLock();
+    }
+
+    function closeMobileSidebar() {
+      if (window.innerWidth < 1024) {
+        $("sidebar").classList.add("hidden");
+        $("sidebar").classList.remove("flex");
+      }
+      $("sidebarBackdrop").classList.add("hidden");
+      syncBodyLock();
+    }
+
+    $("openSidebarBtn").addEventListener("click", openMobileSidebar);
+    $("closeSidebarBtn").addEventListener("click", closeMobileSidebar);
+    $("sidebarBackdrop").addEventListener("click", closeMobileSidebar);
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth >= 1024) {
+        $("sidebar").classList.remove("hidden");
+        $("sidebar").classList.add("flex");
+        $("sidebarBackdrop").classList.add("hidden");
+        syncBodyLock();
+      } else if ($("sidebarBackdrop").classList.contains("hidden")) {
+        $("sidebar").classList.add("hidden");
+        $("sidebar").classList.remove("flex");
+      }
+    });
+
+    function switchTab(tab) {
+      currentTab = tab;
+      const titles = {
+        overview: "Overview",
+        products: "Products",
+        categories: "Categories",
+        orders: "Orders"
+      };
+      $("pageTitle").textContent = titles[tab] || "Overview";
+
+      document.querySelectorAll(".tab-panel").forEach(el => {
+        el.classList.toggle("hidden", el.id !== `tab-${tab}`);
+      });
+
+      document.querySelectorAll(".side-nav-btn").forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.className = `side-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition ${
+          active ? "bg-accent-500 text-white shadow-sm" : "text-slate-300 hover:bg-white/10 hover:text-white"
+        }`;
+      });
+
+      document.querySelectorAll(".bottom-nav-btn").forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.className = `bottom-nav-btn relative h-full flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold transition ${
+          active ? "text-accent-600" : "text-slate-500"
+        }`;
+      });
+
+      closeMobileSidebar();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    document.querySelectorAll("[data-tab]").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll("[data-goto]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (btn.dataset.filter) {
+          $("orderStatusFilter").value = btn.dataset.filter;
+          renderOrders();
+        }
+        switchTab(btn.dataset.goto);
+      });
+    });
+
+    // ----- Overview Stats -----
+    function renderStats() {
+      const catCount = getCategoryList().length;
+      const prodCount = getProductList().length;
+      const orders = getOrderList();
+      const pendingCount = orders.filter(o => o.status === "Pending").length;
+
+      $("statProducts").textContent = prodCount;
+      $("statCategories").textContent = catCount;
+      $("statOrders").textContent = orders.length;
+      $("statPending").textContent = pendingCount;
+
+      $("sideProdCount").textContent = prodCount;
+      $("sideCatCount").textContent = catCount;
+
+      const sideBadge = $("sidePendingBadge");
+      sideBadge.textContent = pendingCount;
+      sideBadge.classList.toggle("hidden", pendingCount === 0);
+
+      const botBadge = $("bottomPendingBadge");
+      botBadge.textContent = pendingCount > 99 ? "99+" : pendingCount;
+      botBadge.classList.toggle("hidden", pendingCount === 0);
+    }
+
+    // ----- Categories CRUD -----
+    function populateCategorySelects(forceModalValue = null) {
+      const cats = getCategoryList();
+
+      // Product Filter dropdown
+      const filterEl = $("prodFilterCategory");
+      const prevFilter = filterEl.value || "ALL";
+      filterEl.innerHTML = `<option value="ALL">All Categories</option>` +
+        cats.map(c => `<option value="${escapeHtml(c.name)}">${escapeHtml(c.name)}</option>`).join("");
+      filterEl.value = cats.some(c => c.name === prevFilter) ? prevFilter : "ALL";
+
+      // Product Modal dropdown
+      const modalEl = $("prodCategory");
+      const targetVal = forceModalValue !== null ? forceModalValue : modalEl.value;
+      modalEl.innerHTML = `<option value="">Select Category</option>` +
+        cats.map(c => `<option value="${escapeHtml(c.name)}">${escapeHtml(c.name)}</option>`).join("");
+      if (targetVal && cats.some(c => c.name === targetVal)) {
+        modalEl.value = targetVal;
+      }
+    }
+
+    async function addCategoryToDb(name, description = "") {
+      const cleanName = String(name || "").trim();
+      if (!cleanName) throw new Error("Category name is required.");
+
+      const existing = getCategoryList().find(c => c.name.toLowerCase() === cleanName.toLowerCase());
+      if (existing) {
+        showToast(`"${existing.name}" already exists`, "info");
+        return existing.name;
+      }
+
+      const newRef = push(ref(db, "categories"));
+      await set(newRef, {
+        name: cleanName,
+        description: String(description || "").trim(),
+        createdAt: Date.now()
+      });
+      showToast(`Category "${cleanName}" added`);
+      return cleanName;
+    }
+
+    $("categoryForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = $("addCatBtn");
+      btn.disabled = true;
+      btn.textContent = "Adding...";
+      try {
+        await addCategoryToDb($("catNameInput").value, $("catDescInput").value);
+        $("catNameInput").value = "";
+        $("catDescInput").value = "";
+      } catch (err) {
+        showToast(err.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Add";
+      }
+    });
+
+    document.querySelectorAll(".suggest-cat").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        btn.disabled = true;
+        try {
+          await addCategoryToDb(btn.dataset.suggestCat);
+        } catch (err) {
+          showToast(err.message, "error");
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    });
+
+    // Inline Quick-Add Category inside Product Modal
+    $("quickCatAddBtn").addEventListener("click", async () => {
+      const val = $("quickCatInput").value.trim();
+      if (!val) {
+        showProdError("Type a category name first.");
+        return;
+      }
+      hideProdError();
+      const btn = $("quickCatAddBtn");
+      btn.disabled = true;
+      btn.textContent = "...";
+      try {
+        const addedName = await addCategoryToDb(val);
+        $("quickCatInput").value = "";
+        // Ensure dropdown reflects newly added item right away
+        if (!Array.from($("prodCategory").options).some(opt => opt.value === addedName)) {
+          const opt = document.createElement("option");
+          opt.value = addedName;
+          opt.textContent = addedName;
+          $("prodCategory").appendChild(opt);
+        }
+        $("prodCategory").value = addedName;
+      } catch (err) {
+        showProdError("Category error: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "+ Add";
+      }
+    });
+
+    function renderCategories() {
+      const cats = getCategoryList();
+      const prods = getProductList();
+      const box = $("categoriesListBox");
+
+      $("catTotalBadge").textContent = `${cats.length} ${cats.length === 1 ? "category" : "categories"}`;
+      $("catSuggestionsBox").classList.toggle("hidden", cats.length > 0);
+
+      if (cats.length === 0) {
+        box.innerHTML = `<p class="col-span-full text-center text-sm text-slate-500 py-6">No categories yet.</p>`;
+        return;
+      }
+
+      box.innerHTML = cats.map(c => {
+        const count = prods.filter(p => p.category.toLowerCase() === c.name.toLowerCase()).length;
+        return `
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between gap-2.5 min-w-0">
+            <div class="min-w-0">
+              <div class="flex items-center justify-between gap-2 min-w-0">
+                <h4 class="font-bold text-navy-900 text-sm truncate">${escapeHtml(c.name)}</h4>
+                <span class="px-2 py-0.5 rounded-full bg-white border border-slate-200 text-[10px] font-bold text-slate-600 shrink-0">${count}</span>
+              </div>
+              ${c.description ? `<p class="text-xs text-slate-500 mt-1 line-clamp-2 break-anywhere">${escapeHtml(c.description)}</p>` : ""}
+            </div>
+            <div class="flex gap-2">
+              <button type="button" data-action="edit-cat" data-id="${escapeHtml(c.id)}" class="flex-1 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-navy-900 text-xs font-bold">Edit</button>
+              <button type="button" data-action="del-cat" data-id="${escapeHtml(c.id)}" data-name="${escapeHtml(c.name)}" class="flex-1 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold">Delete</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Delegated Category Events
+    $("categoriesListBox").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn) return;
+      const id = btn.dataset.id;
+
+      if (btn.dataset.action === "edit-cat") {
+        const cat = getCategoryList().find(c => c.id === id);
+        if (!cat) return;
+        $("editCatId").value = cat.id;
+        $("editCatOldName").value = cat.name;
+        $("editCatName").value = cat.name;
+        $("editCatDesc").value = cat.description || "";
+        $("editCatModal").classList.remove("hidden");
+        syncBodyLock();
+      } else if (btn.dataset.action === "del-cat") {
+        const name = btn.dataset.name;
+        const linkedCount = getProductList().filter(p => p.category.toLowerCase() === name.toLowerCase()).length;
+        const confirmMsg = linkedCount > 0
+          ? `Delete "${name}"? Warning: ${linkedCount} product${linkedCount === 1 ? "" : "s"} still use this category and will need to be reassigned.`
+          : `Delete "${name}"?`;
+        openConfirm("Delete Category", confirmMsg, async () => {
+          try {
+            await remove(ref(db, `categories/${id}`));
+            showToast(`Deleted "${name}"`);
+          } catch (err) {
+            showToast("Delete failed: " + err.message, "error");
+          }
+        });
+      }
+    });
+
+    function closeEditCatModal() {
+      $("editCatModal").classList.add("hidden");
+      syncBodyLock();
+    }
+    $("closeEditCatBtn").addEventListener("click", closeEditCatModal);
+    $("cancelEditCatBtn").addEventListener("click", closeEditCatModal);
+    $("editCatBackdrop").addEventListener("click", closeEditCatModal);
+
+    $("editCatForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = $("editCatId").value;
+      const oldName = $("editCatOldName").value;
+      const newName = $("editCatName").value.trim();
+      const newDesc = $("editCatDesc").value.trim();
+      if (!newName) return;
+
+      const btn = $("saveEditCatBtn");
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+      try {
+        await update(ref(db, `categories/${id}`), { name: newName, description: newDesc });
+        // If renamed, also keep linked products updated
+        if (oldName && oldName !== newName) {
+          const updates = {};
+          getProductList().forEach(p => {
+            if (p.category.toLowerCase() === oldName.toLowerCase()) updates[`products/${p.id}/category`] = newName;
+          });
+          if (Object.keys(updates).length > 0) {
+            await update(ref(db), updates);
+          }
+        }
+        showToast("Category updated");
+        closeEditCatModal();
+      } catch (err) {
+        showToast("Update failed: " + err.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Update";
+      }
+    });
+
+    // ----- Sizes Chips -----
+    function renderSizes() {
+      $("sizeChipsBox").innerHTML = sizeOptions.map(sz => {
+        const active = selectedSizes.has(sz);
+        return `
+          <button type="button" data-size="${escapeHtml(sz)}" class="px-3 py-1.5 rounded-lg text-xs font-bold border transition ${
+            active ? "bg-navy-900 text-white border-navy-900" : "bg-white text-slate-700 border-slate-300"
+          }">${escapeHtml(sz)}</button>
+        `;
+      }).join("");
+    }
+
+    $("sizeChipsBox").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-size]");
+      if (!btn) return;
+      const sz = btn.dataset.size;
+      if (selectedSizes.has(sz)) selectedSizes.delete(sz);
+      else selectedSizes.add(sz);
+      renderSizes();
+    });
+
+    $("addSizeBtn").addEventListener("click", () => {
+      const val = $("customSizeInput").value.trim().toUpperCase();
+      if (!val) return;
+      if (!sizeOptions.includes(val)) sizeOptions.push(val);
+      selectedSizes.add(val);
+      $("customSizeInput").value = "";
+      renderSizes();
+    });
+
+    // ----- iPhone-Safe Image Compression & ImgBB Upload -----
+    function setUploadBusy(busy, message = "") {
+      isUploadingImage = busy;
+      $("saveProdBtn").disabled = busy;
+      $("saveProdBtn").textContent = busy ? "Uploading..." : "Save Product";
+      $("uploadProgressWrap").classList.toggle("hidden", !busy);
+      if (busy) {
+        $("uploadStatusText").textContent = message;
+        $("uploadDoneText").classList.add("hidden");
+      }
+    }
+
+    function setUploadResult(msg, ok = true) {
+      const el = $("uploadDoneText");
+      if (!msg) {
+        el.classList.add("hidden");
+        return;
+      }
+      el.textContent = msg;
+      el.className = `text-xs font-semibold ${ok ? "text-emerald-600" : "text-red-600"}`;
+    }
+
+    function showPreview(url) {
+      const safe = safeUrl(url);
+      if (!safe) {
+        $("imgPreviewCard").classList.add("hidden");
+        $("imgPreview").src = "";
+        $("imgPreviewUrl").textContent = "";
+        return;
+      }
+      $("imgPreview").src = safe;
+      $("imgPreviewUrl").textContent = safe;
+      $("imgPreviewCard").classList.remove("hidden");
+    }
+
+    $("removeImgBtn").addEventListener("click", () => {
+      $("prodImageUrl").value = "";
+      showPreview("");
+      setUploadResult("");
+    });
+
+    $("prodImageUrl").addEventListener("input", (e) => {
+      const val = e.target.value.trim();
+      showPreview(safeUrl(val));
+      if (!val) setUploadResult("");
+    });
+
+    // Converts & compresses image to JPEG base64 (white bg fill for PNGs, fixes huge iPhone photos)
+    function compressToJpegBase64(file, maxDim = 1200, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const canvas = document.createElement("canvas");
+              let w = img.naturalWidth || img.width;
+              let h = img.naturalHeight || img.height;
+              if (!w || !h) return reject(new Error("Invalid image dimensions"));
+              if (w > maxDim || h > maxDim) {
+                if (w >= h) {
+                  h = Math.round((h * maxDim) / w);
+                  w = maxDim;
+                } else {
+                  w = Math.round((w * maxDim) / h);
+                  h = maxDim;
+                }
+              }
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext("2d");
+              ctx.fillStyle = "#ffffff";
+              ctx.fillRect(0, 0, w, h);
+              ctx.drawImage(img, 0, 0, w, h);
+              const dataUrl = canvas.toDataURL("image/jpeg", quality);
+              const base64 = dataUrl.split(",")[1];
+              if (!base64) return reject(new Error("Empty base64 output"));
+              resolve(base64);
+            } catch (err) {
+              reject(err);
+            }
+          };
+          img.onerror = () => reject(new Error("Decode failed"));
+          img.src = ev.target.result;
+        };
+        reader.onerror = () => reject(new Error("Read failed"));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function uploadFileToImgBB(file) {
+      if (!file) return;
+      hideProdError();
+
+      // Note: Intentionally NO strict file.type check because iOS HEIC often sends empty MIME type
+      if (file.size > 32 * 1024 * 1024) {
+        const msg = "Image too large (max 32MB).";
+        setUploadResult(msg, false);
+        showProdError(msg);
+        return;
+      }
+
+      setUploadBusy(true, "Processing photo...");
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 35000);
+
+      try {
+        const formData = new FormData();
+
+        // Step 1: Compress via Canvas to JPEG base64 (best for iPhone photos)
+        try {
+          const base64 = await compressToJpegBase64(file, 1200, 0.82);
+          formData.append("image", base64);
+        } catch {
+          // Step 2: Raw fallback if WebView cannot decode HEIC via Canvas
+          formData.append("image", file);
+        }
+
+        $("uploadStatusText").textContent = "Uploading to ImgBB...";
+
+        const res = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`, {
+          method: "POST",
+          body: formData,
+          signal: controller.signal
+        });
+
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data?.success || !data?.data?.url) {
+          throw new Error(data?.error?.message || `Upload failed (HTTP ${res.status})`);
+        }
+
+        const imageUrl = data.data.url;
+        $("prodImageUrl").value = imageUrl;
+        showPreview(imageUrl);
+        setUploadResult("Image uploaded successfully!", true);
+        showToast("Image uploaded");
+      } catch (err) {
+        const msg = err?.name === "AbortError"
+          ? "Upload timed out. Check internet and retry."
+          : `Upload error: ${err?.message || "Please try JPG or screenshot."}`;
+        setUploadResult(msg, false);
+        showProdError(msg);
+        showToast(msg, "error");
+      } finally {
+        clearTimeout(timeoutId);
+        setUploadBusy(false);
+      }
+    }
+
+    // File Picker Change Event (Allows re-selecting same file)
+    $("prodImageFile").addEventListener("change", async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        await uploadFileToImgBB(file);
+      } finally {
+        e.target.value = "";
+      }
+    });
+
+    // Desktop Drag-and-Drop Support
+    const dropzone = $("imageDropzone");
+    ["dragenter", "dragover"].forEach(evt => {
+      dropzone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        dropzone.classList.add("border-accent-500", "bg-accent-50");
+      });
+    });
+    ["dragleave", "drop"].forEach(evt => {
+      dropzone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        dropzone.classList.remove("border-accent-500", "bg-accent-50");
+      });
+    });
+    dropzone.addEventListener("drop", (e) => {
+      const file = e.dataTransfer?.files?.[0];
+      if (file) uploadFileToImgBB(file);
+    });
+
+    // ----- Product Modal & CRUD -----
+    function showProdError(msg) {
+      $("prodModalError").textContent = msg;
+      $("prodModalError").classList.remove("hidden");
+    }
+
+    function hideProdError() {
+      $("prodModalError").classList.add("hidden");
+    }
+
+    function openProductModal(id = null) {
+      hideProdError();
+      setUploadResult("");
+      setUploadBusy(false);
+      $("editProdId").value = id || "";
+
+      if (id) {
+        const p = getProductList().find(item => item.id === id);
+        if (!p) return;
+        $("prodModalTitle").textContent = "Edit Product";
+        $("prodTitle").value = p.title;
+        populateCategorySelects(p.category);
+        $("prodCurrency").value = p.currency;
+        $("prodPrice").value = p.price;
+        $("prodBulkPrice").value = p.bulkPrice !== null ? p.bulkPrice : "";
+        $("prodMinBulk").value = p.minBulkQty || 50;
+        $("prodDesc").value = p.description;
+        $("prodImageUrl").value = p.image;
+        showPreview(p.image);
+        $("prodInStock").checked = p.inStock;
+        $("prodFeatured").checked = p.featured;
+        sizeOptions = Array.from(new Set([...DEFAULT_SIZES, ...p.sizes]));
+        selectedSizes = new Set(p.sizes);
+      } else {
+        $("prodModalTitle").textContent = "Add Product";
+        $("productForm").reset();
+        populateCategorySelects("");
+        $("prodCurrency").value = "PKR";
+        $("prodMinBulk").value = 50;
+        $("prodInStock").checked = true;
+        $("prodFeatured").checked = false;
+        $("prodImageUrl").value = "";
+        showPreview("");
+        sizeOptions = [...DEFAULT_SIZES];
+        selectedSizes = new Set(DEFAULT_SIZES);
+      }
+
+      renderSizes();
+      $("productModal").classList.remove("hidden");
+      syncBodyLock();
+    }
+
+    function closeProductModal() {
+      $("productModal").classList.add("hidden");
+      syncBodyLock();
+    }
+
+    $("headerAddBtn").addEventListener("click", () => openProductModal(null));
+    $("quickAddProdBtn").addEventListener("click", () => openProductModal(null));
+    $("productsAddBtn").addEventListener("click", () => openProductModal(null));
+    $("closeProdModalBtn").addEventListener("click", closeProductModal);
+    $("cancelProdBtn").addEventListener("click", closeProductModal);
+    $("prodModalBackdrop").addEventListener("click", closeProductModal);
+
+    $("productForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      hideProdError();
+
+      if (isUploadingImage) {
+        showProdError("Please wait for the image upload to finish.");
+        return;
+      }
+
+      const title = $("prodTitle").value.trim();
+      const category = $("prodCategory").value.trim();
+      const currency = $("prodCurrency").value;
+      const price = parseFloat($("prodPrice").value);
+      const bulkRaw = $("prodBulkPrice").value.trim();
+      const bulkPrice = bulkRaw === "" ? null : parseFloat(bulkRaw);
+      const minBulkQty = parseInt($("prodMinBulk").value, 10) || 50;
+      const description = $("prodDesc").value.trim();
+      const image = safeUrl($("prodImageUrl").value.trim());
+      const inStock = $("prodInStock").checked;
+      const featured = $("prodFeatured").checked;
+
+      if (!title) return showProdError("Product title is required.");
+      if (!category) return showProdError("Select or quick-add a category.");
+      if (Number.isNaN(price) || price < 0) return showProdError("Enter a valid unit price.");
+      if (bulkPrice !== null && (Number.isNaN(bulkPrice) || bulkPrice < 0)) return showProdError("Enter a valid bulk price.");
+      if (!image) return showProdError("Upload a photo or paste a valid https:// image URL.");
+
+      const payload = {
+        title,
+        category,
+        currency,
+        price,
+        bulkPrice,
+        minBulkQty,
+        sizes: Array.from(selectedSizes),
+        description,
+        image,
+        inStock,
+        featured,
+        updatedAt: Date.now()
+      };
+
+      const btn = $("saveProdBtn");
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+
+      try {
+        const editId = $("editProdId").value;
+        if (editId) {
+          await update(ref(db, `products/${editId}`), payload);
+          showToast("Product updated");
+        } else {
+          payload.createdAt = Date.now();
+          await set(push(ref(db, "products")), payload);
+          showToast("Product saved");
+        }
+        closeProductModal();
+      } catch (err) {
+        showProdError("Firebase error: " + err.message);
+        showToast("Save failed", "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Save Product";
+      }
+    });
+
+    function renderProducts() {
+      const box = $("productsListBox");
+      const query = $("prodSearchInput").value.trim().toLowerCase();
+      const catFilter = $("prodFilterCategory").value;
+
+      const list = getProductList().filter(p => {
+        const matchCat = catFilter === "ALL" || p.category === catFilter;
+        const matchQ = !query || p.title.toLowerCase().includes(query) || p.category.toLowerCase().includes(query);
+        return matchCat && matchQ;
+      });
+
+      if (list.length === 0) {
+        box.innerHTML = `
+          <div class="p-8 text-center">
+            <p class="text-sm font-semibold text-slate-600">No products found.</p>
+            <button type="button" data-action="empty-add-prod" class="mt-3 px-4 py-2 rounded-xl bg-accent-500 text-white text-xs font-bold">+ Add Product</button>
+          </div>
+        `;
+        return;
+      }
+
+      box.innerHTML = `
+        <!-- Desktop Table -->
+        <div class="hidden md:block scroll-x-safe">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <th class="px-4 py-3">Product</th>
+                <th class="px-4 py-3">Category</th>
+                <th class="px-4 py-3">Price</th>
+                <th class="px-4 py-3">Status</th>
+                <th class="px-4 py-3 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-sm">
+              ${list.map(p => `
+                <tr class="hover:bg-slate-50/60">
+                  <td class="px-4 py-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <div class="w-12 h-12 rounded-xl bg-white border border-slate-200 overflow-hidden shrink-0 p-0.5 flex items-center justify-center">
+                        ${p.image ? `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" class="w-full h-full object-contain" loading="lazy" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src=window.__ME_FALLBACK_IMG__;}" />` : `<span class="text-[10px] text-slate-400">No Img</span>`}
+                      </div>
+                      <div class="min-w-0">
+                        <p class="font-bold text-navy-900 truncate max-w-[260px]">${escapeHtml(p.title)}</p>
+                        ${p.featured ? `<span class="inline-block mt-0.5 px-1.5 py-0.5 rounded bg-accent-100 text-accent-600 text-[10px] font-bold">Featured</span>` : ""}
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3 text-xs font-semibold text-slate-600">${escapeHtml(p.category)}</td>
+                  <td class="px-4 py-3">
+                    <p class="font-extrabold text-accent-600">${formatCurrency(p.price, p.currency)}</p>
+                    ${p.bulkPrice !== null ? `<p class="text-[11px] text-slate-500">Bulk: ${formatCurrency(p.bulkPrice, p.currency)} (${p.minBulkQty}+)</p>` : ""}
+                  </td>
+                  <td class="px-4 py-3">
+                    <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${p.inStock ? "bg-emerald-50 text-emerald-700" : "bg-red-50 text-red-700"}">${p.inStock ? "In Stock" : "Out"}</span>
+                  </td>
+                  <td class="px-4 py-3 text-right whitespace-nowrap space-x-1.5">
+                    <button type="button" data-action="edit-prod" data-id="${escapeHtml(p.id)}" class="px-3 py-1.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold">Edit</button>
+                    <button type="button" data-action="del-prod" data-id="${escapeHtml(p.id)}" data-title="${escapeHtml(p.title)}" class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold">Delete</button>
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Mobile Clean Card List -->
+        <div class="md:hidden divide-y divide-slate-100">
+          ${list.map(p => `
+            <div class="p-3 flex gap-3 min-w-0">
+              <div class="w-20 h-20 rounded-xl bg-white border border-slate-200 overflow-hidden shrink-0 p-1 flex items-center justify-center">
+                ${p.image ? `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" class="w-full h-full object-contain" loading="lazy" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src=window.__ME_FALLBACK_IMG__;}" />` : `<span class="text-[10px] text-slate-400">No Img</span>`}
+              </div>
+              <div class="flex-1 min-w-0 flex flex-col justify-between">
+                <div class="min-w-0">
+                  <div class="flex items-start justify-between gap-2">
+                    <h4 class="text-sm font-bold text-navy-900 truncate min-w-0">${escapeHtml(p.title)}</h4>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${p.inStock ? "bg-emerald-50 text-emerald-700" : "bg-red-50 text-red-700"}">${p.inStock ? "In" : "Out"}</span>
+                  </div>
+                  <p class="text-[11px] text-slate-500 truncate">${escapeHtml(p.category)}${p.featured ? " • Featured" : ""}</p>
+                  <p class="text-sm font-extrabold text-accent-600 mt-0.5">
+                    ${formatCurrency(p.price, p.currency)}
+                    ${p.bulkPrice !== null ? `<span class="text-[10px] font-semibold text-slate-500"> • Bulk ${formatCurrency(p.bulkPrice, p.currency)}</span>` : ""}
+                  </p>
+                </div>
+                <div class="flex gap-2 mt-2">
+                  <button type="button" data-action="edit-prod" data-id="${escapeHtml(p.id)}" class="flex-1 py-1.5 rounded-lg bg-navy-900 text-white text-xs font-bold">Edit</button>
+                  <button type="button" data-action="del-prod" data-id="${escapeHtml(p.id)}" data-title="${escapeHtml(p.title)}" class="flex-1 py-1.5 rounded-lg bg-red-50 text-red-600 text-xs font-bold">Delete</button>
+                </div>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    $("prodSearchInput").addEventListener("input", renderProducts);
+    $("prodFilterCategory").addEventListener("change", renderProducts);
+
+    $("productsListBox").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn) return;
+      const action = btn.dataset.action;
+
+      if (action === "empty-add-prod") {
+        openProductModal(null);
+      } else if (action === "edit-prod") {
+        openProductModal(btn.dataset.id);
+      } else if (action === "del-prod") {
+        const id = btn.dataset.id;
+        const title = btn.dataset.title;
+        openConfirm("Delete Product", `Delete "${title}"?`, async () => {
+          try {
+            await remove(ref(db, `products/${id}`));
+            showToast(`Deleted "${title}"`);
+          } catch (err) {
+            showToast("Delete failed: " + err.message, "error");
+          }
+        });
+      }
+    });
+
+    // ----- Orders Rendering & Management -----
+    function renderOrders() {
+      const orders = getOrderList();
+
+      // Recent orders inside Overview tab
+      const recentBox = $("recentOrdersBox");
+      if (orders.length === 0) {
+        recentBox.innerHTML = `<p class="text-sm text-slate-500 text-center py-6">No orders yet.</p>`;
+      } else {
+        recentBox.innerHTML = orders.slice(0, 5).map(o => `
+          <div class="px-4 py-3 flex items-center justify-between gap-2 min-w-0">
+            <div class="min-w-0">
+              <p class="text-sm font-bold text-navy-900 truncate">${escapeHtml(o.fullName)}</p>
+              <p class="text-[11px] text-slate-500 truncate">${escapeHtml(o.orderId)}${o.country ? " • " + escapeHtml(o.country) : ""}</p>
+            </div>
+            <div class="text-right shrink-0">
+              <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold border ${statusBadgeClass(o.status)}">${escapeHtml(o.status)}</span>
+              <p class="text-xs font-extrabold text-navy-900 mt-0.5">${escapeHtml(o.totalDisplay)}</p>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      // Filtered orders inside Orders tab
+      const statusFilter = $("orderStatusFilter").value;
+      const query = $("orderSearchInput").value.trim().toLowerCase();
+
+      const filtered = orders.filter(o => {
+        const matchStatus = statusFilter === "ALL" || o.status === statusFilter;
+        const matchQ = !query ||
+          o.orderId.toLowerCase().includes(query) ||
+          o.fullName.toLowerCase().includes(query) ||
+          o.phone.toLowerCase().includes(query) ||
+          o.country.toLowerCase().includes(query);
+        return matchStatus && matchQ;
+      });
+
+      const listBox = $("ordersListBox");
+      if (filtered.length === 0) {
+        listBox.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">No orders found.</div>`;
+        return;
+      }
+
+      listBox.innerHTML = filtered.map(o => {
+        const cleanPhone = o.phone.replace(/\D/g, "");
+        const waText = encodeURIComponent(
+          `Hello ${o.fullName}, regarding your order ${o.orderId} (${o.status}) with Mirza Enterprises. Total: ${o.totalDisplay}`
+        );
+
+        return `
+          <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden min-w-0">
+            <!-- Header -->
+            <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 min-w-0">
+              <div class="min-w-0 flex flex-wrap items-center gap-2">
+                <span class="font-mono text-xs sm:text-sm font-extrabold text-navy-900 break-anywhere">${escapeHtml(o.orderId)}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${statusBadgeClass(o.status)}">${escapeHtml(o.status)}</span>
+                <span class="text-[11px] text-slate-500">${escapeHtml(formatDate(o.timestamp))}</span>
+              </div>
+
+              <select data-order-status="${escapeHtml(o.id)}" class="px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold focus:outline-none focus:ring-2 focus:ring-accent-500">
+                ${ORDER_STATUSES.map(st => `<option value="${st}" ${o.status === st ? "selected" : ""}>${st}</option>`).join("")}
+              </select>
+            </div>
+
+            <!-- Body -->
+            <div class="p-4 space-y-3 min-w-0">
+              <div class="text-xs text-slate-600 space-y-1 bg-slate-50 rounded-xl p-3 border border-slate-100 break-anywhere">
+                <p class="text-sm font-bold text-navy-900">${escapeHtml(o.fullName)}</p>
+                <p>${escapeHtml(o.phone || "—")}${o.email ? " • " + escapeHtml(o.email) : ""}</p>
+                <p>${escapeHtml([o.address, o.city, o.country].filter(Boolean).join(", ") || "—")}</p>
+                ${o.notes ? `<p class="text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2 py-1 mt-1">Note: ${escapeHtml(o.notes)}</p>` : ""}
+              </div>
+
+              <!-- Items -->
+              <div class="rounded-xl border border-slate-200 divide-y divide-slate-100 overflow-hidden">
+                ${o.items.map(it => `
+                  <div class="px-3 py-2 flex items-center justify-between gap-2 text-xs min-w-0">
+                    <div class="min-w-0 break-anywhere">
+                      <p class="font-bold text-navy-900">${escapeHtml(it.title)}</p>
+                      <p class="text-slate-500">${escapeHtml(it.size)} • ${escapeHtml(it.orderType)} • Qty ${it.quantity}</p>
+                      ${it.notes ? `<p class="text-[11px] font-medium text-amber-800 bg-amber-50 border border-amber-200 rounded-md px-2 py-0.5 mt-1 inline-block break-anywhere">Note: ${escapeHtml(it.notes)}</p>` : ""}
+                    </div>
+                    <span class="font-bold text-navy-900 shrink-0">${formatCurrency(it.price * it.quantity, it.currency)}</span>
+                  </div>
+                `).join("")}
+                <div class="px-3 py-2.5 bg-slate-50 flex items-center justify-between text-xs sm:text-sm font-extrabold text-navy-900">
+                  <span>Total (${o.totalPieces} pcs)</span>
+                  <span class="text-accent-600">${escapeHtml(o.totalDisplay)}</span>
+                </div>
+              </div>
+
+              <!-- Actions -->
+              <div class="flex flex-wrap gap-2">
+                ${cleanPhone ? `
+                  <a href="https://wa.me/${cleanPhone}?text=${waText}" target="_blank" rel="noopener" class="flex-1 text-center py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">WhatsApp</a>
+                ` : ""}
+                <button type="button" data-action="copy-order" data-id="${escapeHtml(o.id)}" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 text-xs font-bold">Copy</button>
+                <button type="button" data-action="del-order" data-id="${escapeHtml(o.id)}" data-oid="${escapeHtml(o.orderId)}" class="px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold">Delete</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    $("orderStatusFilter").addEventListener("change", renderOrders);
+    $("orderSearchInput").addEventListener("input", renderOrders);
+
+    $("ordersListBox").addEventListener("change", async (e) => {
+      const sel = e.target.closest("select[data-order-status]");
+      if (!sel) return;
+      const id = sel.dataset.orderStatus;
+      const newStatus = sel.value;
+      try {
+        await update(ref(db, `orders/${id}`), { status: newStatus });
+        showToast(`Order set to ${newStatus}`);
+      } catch (err) {
+        showToast("Update failed: " + err.message, "error");
+      }
+    });
+
+    $("ordersListBox").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn) return;
+      const id = btn.dataset.id;
+
+      if (btn.dataset.action === "copy-order") {
+        const o = getOrderList().find(item => item.id === id);
+        if (!o) return;
+        const lines = [
+          `Order: ${o.orderId} (${o.status})`,
+          `Customer: ${o.fullName}`,
+          `Phone: ${o.phone || "—"}`,
+          `Address: ${[o.address, o.city, o.country].filter(Boolean).join(", ")}`,
+          ...o.items.map(i => `- ${i.title} | ${i.size} | ${i.orderType} x${i.quantity}${i.notes ? ` (Note: ${i.notes})` : ""}`),
+          `Total: ${o.totalDisplay}`
+        ];
+        copyText(lines.join("\n"));
+      } else if (btn.dataset.action === "del-order") {
+        const oid = btn.dataset.oid;
+        openConfirm("Delete Order", `Delete order ${oid}?`, async () => {
+          try {
+            await remove(ref(db, `orders/${id}`));
+            showToast("Order deleted");
+          } catch (err) {
+            showToast("Delete failed: " + err.message, "error");
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Mirza Enterprises — Quality sports apparel, tracksuits, jackets & custom gear. Short and bulk orders with worldwide shipping." />
+  <meta name="theme-color" content="#0f172a" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Mirza Enterprises — Sports Apparel &amp; Custom Gear" />
+  <meta property="og:description" content="Short &amp; Bulk Orders • Custom Branding &amp; Logos • Worldwide Shipping. Order directly on WhatsApp." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='24' fill='%23ffffff'/%3E%3Cpath d='M46 31 V19 C46 16.8 47.8 15 50 15 H70 C72.2 15 74 16.8 74 19 V31' fill='none' stroke='%23ea580c' stroke-width='7' stroke-linejoin='round'/%3E%3Cpath d='M31 32 H89 L94 94 H26 Z' fill='none' stroke='%230b192c' stroke-width='5.5' stroke-linejoin='round'/%3E%3Cpath d='M18 39 H32 L49 62 L66 39 H76 V49 L49 82 L30 57 V88 H18 Z' fill='%230b192c'/%3E%3Cpath d='M68 39 H102 V49 H79 V58 H98 V67 H79 V77 H102 V88 H68 Z' fill='%230b192c'/%3E%3Cpath d='M46 79 L65 57 L60 52.5 L75 49 L71.5 64 L67 59.5 L49 82 Z' fill='%23ea580c'/%3E%3C/svg%3E" />
+  <title>Mirza Enterprises — Sports Apparel &amp; Custom Gear</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+          },
+          colors: {
+            navy: {
+              800: '#16243d',
+              900: '#0f172a',
+              950: '#0b192c'
+            },
+            brandOrange: {
+              50: '#fff7ed',
+              100: '#ffedd5',
+              500: '#f97316',
+              600: '#ea580c'
+            },
+            brandTeal: '#0d8a81',
+            wa: {
+              600: '#16a34a',
+              700: '#15803d'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =========================================================
+       MOBILE NO-SHAKE & iOS SAFARI STABILITY RULES
+       ========================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      overscroll-behavior-x: none;
+      touch-action: pan-y;
+      background-color: #f1f5f9;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    /* GPU promotion for fixed bars (prevents jitter on mobile scroll) */
+    .fixed-gpu {
+      transform: translate3d(0, 0, 0);
+      -webkit-transform: translate3d(0, 0, 0);
+      will-change: transform;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    /* Prevent iOS Safari auto-zoom shaking when tapping inputs */
+    @media (max-width: 767px) {
+      input, select, textarea {
+        font-size: 16px !important;
+      }
+    }
+
+    /* Safe-area spacing for top/bottom fixed bars */
+    .header-safe {
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    .bottom-bar-safe {
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .main-safe-pad {
+      padding-top: calc(56px + env(safe-area-inset-top, 0px) + 10px);
+      padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+    }
+
+    @media (min-width: 768px) {
+      .main-safe-pad {
+        padding-bottom: 28px;
+      }
+    }
+
+    .toast-safe-top {
+      top: calc(64px + env(safe-area-inset-top, 0px));
+    }
+
+    /* Horizontal scrollable category pills */
+    .cat-strip {
+      overflow-x: auto;
+      scrollbar-width: none;
+      touch-action: pan-x pan-y;
+      overscroll-behavior-x: contain;
+    }
+    .cat-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Text wrapping safety inside narrow grid/flex cards */
+    .break-anywhere {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Modal open body scroll lock */
+    body.overlay-open {
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
+
+    /* Lightweight entry animation */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.16s ease-out;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- =========================================================
+       1. FIXED TOP BAR (Daraz App Style)
+       ========================================================= -->
+  <header class="fixed top-0 left-0 right-0 z-40 bg-navy-900 text-white shadow-md header-safe fixed-gpu">
+    <div class="h-14 max-w-7xl mx-auto px-2.5 sm:px-4 flex items-center gap-2 sm:gap-3">
+      <!-- Hamburger Menu Button -->
+      <button
+        type="button"
+        id="openSidebarBtn"
+        aria-label="Open categories menu"
+        class="p-2 -ml-1 rounded-lg hover:bg-white/10 active:bg-white/15 shrink-0 transition"
+      >
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+
+      <!-- ME Brand Logo Badge -->
+      <button
+        type="button"
+        id="brandLogoBtn"
+        aria-label="Mirza Enterprises Home"
+        class="w-9 h-9 rounded-lg bg-white p-0.5 shrink-0 shadow-sm flex items-center justify-center active:scale-95 transition"
+      >
+        <svg viewBox="0 0 120 120" class="w-full h-full" aria-hidden="true">
+          <!-- Orange Bag Handle -->
+          <path d="M46 31 V19 C46 16.8 47.8 15 50 15 H70 C72.2 15 74 16.8 74 19 V31" fill="none" stroke="#ea580c" stroke-width="7" stroke-linejoin="round"/>
+          <!-- Outer Bag Silhouette -->
+          <path d="M31 32 H89 L94 94 H26 Z" fill="none" stroke="#0b192c" stroke-width="5.5" stroke-linejoin="round"/>
+          <path d="M26 94 L39 76 L51 94 Z" fill="#0d8a81"/>
+          <path d="M89 32 L91.2 58 L78 44 Z" fill="#ea580c"/>
+          <path d="M26 94 H52" stroke="#0d8a81" stroke-width="6"/>
+          <!-- Stylized Letter M -->
+          <path d="M18 39 H32 L49 62 L66 39 H76 V49 L49 82 L30 57 V88 H18 Z" fill="#0b192c"/>
+          <path d="M23 48 L29 56 V84 H23 Z" fill="#0d8a81"/>
+          <!-- Stylized Letter E -->
+          <path d="M68 39 H102 V49 H79 V58 H98 V67 H79 V77 H102 V88 H68 Z" fill="#0b192c"/>
+          <rect x="79" y="42" width="21" height="4.5" fill="#0d8a81"/>
+          <rect x="79" y="60.5" width="17" height="4.5" fill="#0d8a81"/>
+          <rect x="79" y="80" width="21" height="4.5" fill="#0d8a81"/>
+          <!-- Sharp Upward-Right Orange Arrow -->
+          <path d="M43 79 L64 56 L58 51 L78 46 L73 66 L68 61 L48 84 Z" fill="#ffffff"/>
+          <path d="M46 79 L65 57 L60 52.5 L75 49 L71.5 64 L67 59.5 L49 82 Z" fill="#ea580c"/>
+        </svg>
+      </button>
+
+      <!-- Live Search Input -->
+      <div class="relative flex-1 min-w-0">
+        <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+        </svg>
+        <input
+          id="searchInput"
+          type="search"
+          autocomplete="off"
+          placeholder="Search Mirza Enterprises..."
+          class="w-full h-9 pl-9 pr-8 rounded-lg bg-white text-slate-900 placeholder:text-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-brandOrange-500"
+        />
+        <button
+          type="button"
+          id="clearSearchBtn"
+          aria-label="Clear search"
+          class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-600 flex items-center justify-center text-xs font-bold leading-none"
+        >
+          &times;
+        </button>
+      </div>
+
+      <!-- Cart Icon Button -->
+      <button
+        type="button"
+        id="openCartTopBtn"
+        aria-label="Open shopping cart"
+        class="relative p-2 -mr-1 rounded-lg hover:bg-white/10 active:bg-white/15 shrink-0 transition"
+      >
+        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+        </svg>
+        <span
+          id="topCartBadge"
+          class="absolute top-0.5 right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-brandOrange-500 text-white text-[10px] font-extrabold flex items-center justify-center leading-none shadow"
+        >0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       2. SLIDE-OUT SIDEBAR DRAWER (Hidden when closed)
+       ========================================================= -->
+  <div id="sidebarDrawer" class="hidden fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label="Categories Menu">
+    <div id="sidebarBackdrop" class="fixed inset-0 bg-navy-950/60 touch-none"></div>
+
+    <aside class="fixed top-0 left-0 bottom-0 w-72 max-w-[84vw] bg-white shadow-2xl flex flex-col z-10 animate-fade-up">
+      <!-- Sidebar Header -->
+      <div class="bg-navy-900 text-white px-4 py-3.5 header-safe flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-lg bg-white p-0.5 shrink-0 flex items-center justify-center">
+            <svg viewBox="0 0 120 120" class="w-full h-full" aria-hidden="true">
+              <path d="M46 31 V19 C46 16.8 47.8 15 50 15 H70 C72.2 15 74 16.8 74 19 V31" fill="none" stroke="#ea580c" stroke-width="7" stroke-linejoin="round"/>
+              <path d="M31 32 H89 L94 94 H26 Z" fill="none" stroke="#0b192c" stroke-width="5.5" stroke-linejoin="round"/>
+              <path d="M26 94 L39 76 L51 94 Z" fill="#0d8a81"/>
+              <path d="M89 32 L91.2 58 L78 44 Z" fill="#ea580c"/>
+              <path d="M26 94 H52" stroke="#0d8a81" stroke-width="6"/>
+              <path d="M18 39 H32 L49 62 L66 39 H76 V49 L49 82 L30 57 V88 H18 Z" fill="#0b192c"/>
+              <path d="M23 48 L29 56 V84 H23 Z" fill="#0d8a81"/>
+              <path d="M68 39 H102 V49 H79 V58 H98 V67 H79 V77 H102 V88 H68 Z" fill="#0b192c"/>
+              <rect x="79" y="42" width="21" height="4.5" fill="#0d8a81"/>
+              <rect x="79" y="60.5" width="17" height="4.5" fill="#0d8a81"/>
+              <rect x="79" y="80" width="21" height="4.5" fill="#0d8a81"/>
+              <path d="M43 79 L64 56 L58 51 L78 46 L73 66 L68 61 L48 84 Z" fill="#ffffff"/>
+              <path d="M46 79 L65 57 L60 52.5 L75 49 L71.5 64 L67 59.5 L49 82 Z" fill="#ea580c"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <p class="text-sm font-extrabold leading-tight truncate">Mirza Enterprises</p>
+            <p class="text-[10px] font-semibold text-brandOrange-500 uppercase tracking-wider truncate">Sports &amp; Custom Gear</p>
+          </div>
+        </div>
+        <button type="button" id="closeSidebarBtn" aria-label="Close menu" class="p-1.5 rounded-lg hover:bg-white/10 text-white shrink-0">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Categories List -->
+      <div class="flex-1 overflow-y-auto p-3 space-y-1">
+        <p class="px-2.5 pt-1 pb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">Categories</p>
+        <div id="sidebarCategoryList" class="space-y-1"></div>
+
+        <div class="pt-3 mt-3 border-t border-slate-100">
+          <a
+            href="https://wa.me/923291984921?text=Hello%20Mirza%20Enterprises%2C%20I%20would%20like%20a%20Custom%20%2F%20Bulk%20Quote."
+            target="_blank"
+            rel="noopener"
+            class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-brandOrange-50 hover:bg-brandOrange-100 text-brandOrange-600 text-sm font-bold transition"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+            </svg>
+            <span>Custom / Bulk Quote</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Direct WhatsApp Footer -->
+      <div class="p-3 border-t border-slate-200 bg-slate-50 bottom-bar-safe shrink-0">
+        <a
+          href="https://wa.me/923291984921"
+          target="_blank"
+          rel="noopener"
+          class="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-wa-600 hover:bg-wa-700 text-white text-xs font-bold shadow-sm transition"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.21c-.25.7-1.45 1.34-2 1.42-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07s.76-2.18 1.03-2.48c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.6.85 2.08.92 2.23.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.65-.07.18-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.13.07.75-.18 1.45z"/>
+          </svg>
+          <span>WhatsApp: +92 329 1984921</span>
+        </a>
+      </div>
+    </aside>
+  </div>
+
+  <!-- =========================================================
+       3. MAIN APP CONTENT (Compact Daraz Style)
+       ========================================================= -->
+  <main id="top" class="max-w-7xl mx-auto px-2.5 sm:px-4 main-safe-pad space-y-2.5 sm:space-y-3 min-w-0">
+
+    <!-- Ultra-Compact Single-Row Welcome Strip -->
+    <section class="rounded-xl bg-gradient-to-r from-navy-900 via-navy-800 to-brandOrange-600 text-white p-3 sm:p-4 shadow-sm flex items-center justify-between gap-3 min-w-0">
+      <div class="min-w-0">
+        <h1 class="text-sm sm:text-base font-extrabold leading-tight truncate">Mirza Enterprises</h1>
+        <p class="text-[11px] sm:text-xs text-slate-200 truncate mt-0.5">Short &amp; Bulk Orders &bull; Worldwide Shipping</p>
+      </div>
+      <a
+        href="https://wa.me/923291984921?text=Hello%20Mirza%20Enterprises%2C%20I%20need%20a%20bulk%20order%20quote."
+        target="_blank"
+        rel="noopener"
+        class="shrink-0 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-navy-900 text-xs font-extrabold shadow-sm active:scale-95 transition"
+      >
+        Bulk Quote
+      </a>
+    </section>
+
+    <!-- Compact Scrollable Categories Card -->
+    <section class="bg-white rounded-xl p-2.5 sm:p-3 border border-slate-200/80 shadow-sm min-w-0">
+      <div id="categoryStrip" class="cat-strip flex items-center gap-2">
+        <button
+          type="button"
+          data-cat="ALL"
+          class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-brandOrange-500 text-white shadow-sm"
+        >
+          All Products
+        </button>
+      </div>
+    </section>
+
+    <!-- Compact Toolbar: Heading + Count + Sort -->
+    <section class="flex items-center justify-between gap-2 px-0.5 min-w-0">
+      <div class="flex items-center gap-2 min-w-0">
+        <h2 id="activeCategoryHeading" class="text-sm sm:text-base font-extrabold text-navy-900 truncate">Products</h2>
+        <span id="itemCountBadge" class="shrink-0 px-2 py-0.5 rounded-full bg-white border border-slate-200 text-[11px] font-bold text-slate-500">0</span>
+      </div>
+
+      <select
+        id="sortSelect"
+        aria-label="Sort products"
+        class="shrink-0 h-8 px-2.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-brandOrange-500"
+      >
+        <option value="latest">Latest</option>
+        <option value="featured">Featured First</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+      </select>
+    </section>
+
+    <!-- State: Loading -->
+    <div id="loadingState" class="bg-white rounded-xl border border-slate-200/80 p-10 flex flex-col items-center justify-center text-center">
+      <div class="w-8 h-8 rounded-full border-[3px] border-slate-200 border-t-brandOrange-500 animate-spin"></div>
+      <p class="text-xs font-semibold text-slate-500 mt-3">Loading catalog...</p>
+    </div>
+
+    <!-- State: Error -->
+    <div id="errorState" class="hidden bg-red-50 rounded-xl border border-red-200 p-6 text-center space-y-2">
+      <p class="text-sm font-extrabold text-red-700">Failed to load products</p>
+      <p id="errorStateMsg" class="text-xs text-red-600 break-anywhere"></p>
+    </div>
+
+    <!-- State: Empty -->
+    <div id="emptyState" class="hidden bg-white rounded-xl border border-slate-200/80 p-10 text-center space-y-2.5">
+      <p id="emptyStateTitle" class="text-sm font-extrabold text-navy-900">No products found</p>
+      <p id="emptyStateDesc" class="text-xs text-slate-500">Products added from the admin panel will appear here live.</p>
+      <button
+        type="button"
+        id="resetFiltersBtn"
+        class="hidden px-4 py-2 rounded-lg bg-brandOrange-500 hover:bg-brandOrange-600 text-white text-xs font-bold transition"
+      >
+        Reset Filters
+      </button>
+    </div>
+
+    <!-- Responsive Product Grid -->
+    <section
+      id="productGrid"
+      class="hidden grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2.5 sm:gap-3.5 min-w-0"
+    ></section>
+  </main>
+
+  <!-- =========================================================
+       4. FIXED MOBILE BOTTOM NAVIGATION BAR
+       ========================================================= -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-slate-200 shadow-[0_-2px_10px_rgba(0,0,0,0.06)] bottom-bar-safe fixed-gpu">
+    <div class="h-14 grid grid-cols-4 items-center">
+      <!-- Home -->
+      <button
+        type="button"
+        id="bottomHomeBtn"
+        class="h-full flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-brandOrange-600"
+      >
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+        </svg>
+        <span>Home</span>
+      </button>
+
+      <!-- Categories -->
+      <button
+        type="button"
+        id="bottomCategoriesBtn"
+        class="h-full flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-slate-600"
+      >
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+        </svg>
+        <span>Categories</span>
+      </button>
+
+      <!-- Cart -->
+      <button
+        type="button"
+        id="bottomCartBtn"
+        class="h-full flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-slate-600"
+      >
+        <div class="relative">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+          <span
+            id="bottomCartBadge"
+            class="hidden absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-brandOrange-500 text-white text-[9px] font-extrabold flex items-center justify-center leading-none"
+          >0</span>
+        </div>
+        <span>Cart</span>
+      </button>
+
+      <!-- WhatsApp -->
+      <a
+        href="https://wa.me/923291984921"
+        target="_blank"
+        rel="noopener"
+        class="h-full flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-wa-600"
+      >
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.21c-.25.7-1.45 1.34-2 1.42-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07s.76-2.18 1.03-2.48c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.6.85 2.08.92 2.23.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.65-.07.18-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.13.07.75-.18 1.45z"/>
+        </svg>
+        <span>WhatsApp</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- =========================================================
+       5. PRODUCT DETAIL MODAL (Uncropped Image + Short/Bulk)
+       ========================================================= -->
+  <div id="productModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div id="productModalBackdrop" class="fixed inset-0 bg-navy-950/65 touch-none"></div>
+
+    <div class="relative z-10 bg-white w-full max-w-2xl max-h-[92vh] rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-fade-up">
+      <!-- Floating Close Button -->
+      <button
+        type="button"
+        id="closeProductModalBtn"
+        aria-label="Close product details"
+        class="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-white/95 hover:bg-slate-100 border border-slate-200 shadow-md text-slate-700 flex items-center justify-center text-xl leading-none font-bold"
+      >
+        &times;
+      </button>
+
+      <!-- Scrollable Body -->
+      <div class="flex-1 overflow-y-auto overflow-x-hidden">
+        <!-- Large Uncropped Image Stage -->
+        <div class="w-full h-[280px] sm:h-[340px] bg-white border-b border-slate-100 flex items-center justify-center p-3">
+          <img
+            id="modalImage"
+            src=""
+            alt=""
+            class="max-w-full max-h-full w-auto h-auto object-contain"
+          />
+        </div>
+
+        <div class="p-4 space-y-4">
+          <!-- Badges -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span id="modalCategory" class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11px] font-bold"></span>
+            <span id="modalStockBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold"></span>
+            <span id="modalTierTag" class="px-2.5 py-0.5 rounded-full bg-brandOrange-50 text-brandOrange-600 text-[11px] font-bold">Short &amp; Bulk</span>
+          </div>
+
+          <!-- Title & Price -->
+          <div class="space-y-1 min-w-0">
+            <h2 id="modalTitle" class="text-base sm:text-lg font-extrabold text-navy-900 leading-snug break-anywhere"></h2>
+            <p id="modalUnitPrice" class="text-xl font-extrabold text-brandOrange-600"></p>
+            <div id="modalBulkCallout" class="hidden px-3 py-1.5 rounded-lg bg-brandOrange-50 border border-brandOrange-100 text-brandOrange-600 text-xs font-bold"></div>
+          </div>
+
+          <!-- Description -->
+          <div id="modalDescWrap" class="hidden pt-2 border-t border-slate-100">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Description</p>
+            <p id="modalDescription" class="text-xs sm:text-sm text-slate-600 whitespace-pre-line break-anywhere leading-relaxed"></p>
+          </div>
+
+          <!-- Size Selector -->
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Size</p>
+            <div id="modalSizes" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- Order Type Toggle (Short vs Bulk) -->
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Order Type</p>
+            <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-slate-100">
+              <button
+                type="button"
+                id="orderTypeShortBtn"
+                class="py-2 px-2 rounded-lg text-xs font-extrabold transition bg-navy-900 text-white shadow-sm"
+              >
+                Short (1+)
+              </button>
+              <button
+                type="button"
+                id="orderTypeBulkBtn"
+                class="py-2 px-2 rounded-lg text-xs font-extrabold transition text-slate-700"
+              >
+                Bulk (50+)
+              </button>
+            </div>
+          </div>
+
+          <!-- Quantity Controls -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Quantity</p>
+            <div class="flex items-center gap-1.5">
+              <button type="button" id="modalQtyMinusBtn" class="w-9 h-9 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 font-extrabold text-base text-slate-800">&minus;</button>
+              <input
+                id="modalQtyInput"
+                type="number"
+                min="1"
+                value="1"
+                aria-label="Quantity"
+                class="w-20 h-9 rounded-lg border border-slate-300 bg-white text-center text-sm font-extrabold text-navy-900 focus:outline-none focus:ring-2 focus:ring-brandOrange-500"
+              />
+              <button type="button" id="modalQtyPlusBtn" class="w-9 h-9 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 font-extrabold text-base text-slate-800">+</button>
+            </div>
+          </div>
+          <p id="modalBulkHint" class="hidden text-[11px] font-medium text-slate-500 -mt-2"></p>
+
+          <!-- Color / Custom Notes -->
+          <div>
+            <label for="modalNotesInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Color / Custom Logo / Notes</label>
+            <input
+              id="modalNotesInput"
+              type="text"
+              maxlength="160"
+              placeholder="e.g., Matte black, custom logo on chest"
+              class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brandOrange-500"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Sticky Footer: Subtotal + Add to Cart -->
+      <div class="px-4 py-3 bg-white border-t border-slate-200 flex items-center justify-between gap-3 bottom-bar-safe shrink-0">
+        <div class="min-w-0">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Subtotal</p>
+          <p id="modalSubtotal" class="text-base sm:text-lg font-extrabold text-navy-900 truncate"></p>
+        </div>
+        <button
+          type="button"
+          id="modalAddToCartBtn"
+          class="px-5 py-3 rounded-xl bg-brandOrange-500 hover:bg-brandOrange-600 active:scale-[0.98] disabled:bg-slate-300 disabled:cursor-not-allowed text-white text-sm font-extrabold shadow-md shrink-0 transition"
+        >
+          Add to Cart
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       6. SLIDE-OUT CART & WHATSAPP CHECKOUT DRAWER
+       ========================================================= -->
+  <div id="cartDrawer" class="hidden fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label="Shopping Cart">
+    <div id="cartBackdrop" class="fixed inset-0 bg-navy-950/60 touch-none"></div>
+
+    <aside class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col z-10 animate-fade-up">
+      <!-- Drawer Header -->
+      <div class="h-14 px-4 bg-navy-900 text-white header-safe flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <h3 id="cartDrawerTitle" class="text-base font-extrabold truncate">Shopping Cart</h3>
+          <span id="cartDrawerCount" class="px-2 py-0.5 rounded-full bg-brandOrange-500 text-white text-[11px] font-bold">0</span>
+        </div>
+        <button type="button" id="closeCartBtn" aria-label="Close cart" class="p-1.5 rounded-lg hover:bg-white/10 text-white shrink-0">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- STEP 1: CART ITEMS -->
+      <div id="cartStepItems" class="flex-1 flex flex-col min-h-0">
+        <div id="cartItemsList" class="flex-1 overflow-y-auto p-3.5 space-y-2.5"></div>
+
+        <div id="cartItemsFooter" class="hidden p-4 border-t border-slate-200 bg-slate-50 space-y-3 bottom-bar-safe shrink-0">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Grand Total</span>
+            <span id="cartGrandTotal" class="text-base sm:text-lg font-extrabold text-brandOrange-600 text-right break-anywhere"></span>
+          </div>
+          <button
+            type="button"
+            id="proceedCheckoutBtn"
+            class="w-full py-3 rounded-xl bg-brandOrange-500 hover:bg-brandOrange-600 active:scale-[0.99] text-white text-sm font-extrabold shadow-md transition"
+          >
+            Proceed to Checkout &rarr;
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 2: SHIPPING DETAILS & WHATSAPP ORDER -->
+      <form id="checkoutForm" class="hidden flex-1 flex flex-col min-h-0" novalidate>
+        <div class="flex-1 overflow-y-auto p-4 space-y-3">
+          <button
+            type="button"
+            id="backToCartBtn"
+            class="inline-flex items-center gap-1 text-xs font-bold text-slate-600 hover:text-navy-900"
+          >
+            &larr; Back to Cart
+          </button>
+
+          <div id="checkoutError" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold break-anywhere"></div>
+
+          <div>
+            <label for="custName" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Full Name *</label>
+            <input id="custName" type="text" required placeholder="Your full name" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brandOrange-500" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label for="custEmail" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Email *</label>
+              <input id="custEmail" type="email" required placeholder="you@email.com" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brandOrange-500" />
+            </div>
+            <div>
+              <label for="custPhone" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Phone / WhatsApp *</label>
+              <input id="custPhone" type="tel" required placeholder="+92 300 0000000" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brandOrange-500" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="custCountry" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Country *</label>
+              <input id="custCountry" type="text" required placeholder="Pakistan / UK / USA" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brandOrange-500" />
+            </div>
+            <div>
+              <label for="custCity" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">City *</label>
+              <input id="custCity" type="text" required placeholder="Sialkot / Lahore" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brandOrange-500" />
+            </div>
+          </div>
+
+          <div>
+            <label for="custAddress" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Complete Shipping Address *</label>
+            <textarea id="custAddress" rows="2" required placeholder="Street, house/shop number, postal code" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brandOrange-500 resize-none"></textarea>
+          </div>
+
+          <div>
+            <label for="custNotes" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Optional Notes</label>
+            <input id="custNotes" type="text" placeholder="Delivery instructions, branding notes..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brandOrange-500" />
+          </div>
+        </div>
+
+        <div class="p-4 border-t border-slate-200 bg-slate-50 space-y-2.5 bottom-bar-safe shrink-0">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Order Total</span>
+            <span id="checkoutTotalDisplay" class="text-base font-extrabold text-navy-900 break-anywhere text-right"></span>
+          </div>
+          <button
+            type="submit"
+            id="placeOrderBtn"
+            class="w-full py-3 rounded-xl bg-wa-600 hover:bg-wa-700 disabled:bg-slate-400 text-white text-sm font-extrabold shadow-md flex items-center justify-center gap-2 transition"
+          >
+            <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.21c-.25.7-1.45 1.34-2 1.42-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07s.76-2.18 1.03-2.48c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.6.85 2.08.92 2.23.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.65-.07.18-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.13.07.75-.18 1.45z"/>
+            </svg>
+            <span>Place Order on WhatsApp</span>
+          </button>
+        </div>
+      </form>
+
+      <!-- STEP 3: ORDER CONFIRMED -->
+      <div id="cartStepConfirmed" class="hidden flex-1 flex flex-col items-center justify-center p-6 text-center space-y-4">
+        <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
+          <svg class="w-9 h-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <div>
+          <h4 class="text-lg font-extrabold text-navy-900">Order Confirmed!</h4>
+          <p class="text-xs text-slate-500 mt-1">Your order ID:</p>
+          <p id="confirmedOrderId" class="font-mono text-base font-extrabold text-brandOrange-600 mt-0.5"></p>
+        </div>
+        <a
+          id="confirmedWaLink"
+          href="https://wa.me/923291984921"
+          target="_blank"
+          rel="noopener"
+          class="w-full py-3 px-4 rounded-xl bg-wa-600 hover:bg-wa-700 text-white text-sm font-extrabold shadow-md flex items-center justify-center gap-2"
+        >
+          <span>Open WhatsApp to Send Order</span>
+        </a>
+        <button
+          type="button"
+          id="continueShoppingBtn"
+          class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 text-sm font-bold"
+        >
+          Continue Shopping
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- =========================================================
+       7. TOAST NOTIFICATION (Below Fixed Top Bar)
+       ========================================================= -->
+  <div id="toast" class="hidden fixed toast-safe-top left-1/2 -translate-x-1/2 z-[60] w-[calc(100%-2rem)] max-w-sm pointer-events-none">
+    <div id="toastText" class="px-4 py-2.5 rounded-xl bg-navy-900 text-white text-xs font-bold shadow-xl text-center break-anywhere"></div>
+  </div>
+
+  <!-- =========================================================
+       8. FIREBASE v10.12.5 MODULAR APP SCRIPT
+       ========================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+    import { getDatabase, ref, onValue, push, set } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAlaD4slvo9ChHnjJpVafo3GQiGMgxijMg",
+      authDomain: "best-images-9d416.firebaseapp.com",
+      databaseURL: "https://best-images-9d416-default-rtdb.firebaseio.com",
+      projectId: "best-images-9d416",
+      storageBucket: "best-images-9d416.firebasestorage.app",
+      messagingSenderId: "280900488297",
+      appId: "1:280900488297:web:f7e2582e19ccfdc502e6f8"
+    };
+    const WHATSAPP_NUMBER = "923291984921";
+    const CART_STORAGE_KEY = "mirza_enterprises_cart_v1";
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    // ----- Placeholder SVG Data URI (for missing/broken product images) -----
+    const CURRENCY_TO_PKR = { PKR: 1, USD: 278, EUR: 300, GBP: 350 }; // Approx rates used ONLY for sorting mixed currencies
+    const FALLBACK_IMG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#f8fafc"/><path d="M56 138l30-34 24 26 20-22 24 30H56z" fill="#cbd5e1"/><circle cx="76" cy="78" r="14" fill="#cbd5e1"/><text x="100" y="168" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#94a3b8">No Image</text></svg>`
+    );
+
+    window.__ME_FALLBACK_IMG__ = FALLBACK_IMG;
+
+    // ----- App State -----
+    let categories = [];
+    let products = [];
+    let activeCategory = "ALL";
+    let searchQuery = "";
+    let sortMode = "latest";
+    let categoriesLoaded = false;
+    let productsLoaded = false;
+
+    // Product Modal State
+    let activeProduct = null;
+    let modalSize = "M";
+    let modalOrderType = "Short";
+    let modalQty = 1;
+
+    // Cart State
+    let cart = loadCart();
+    let toastTimer = null;
+
+    // ----- DOM Helper -----
+    const $ = (id) => document.getElementById(id);
+
+    function escapeHtml(val) {
+      return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function safeImageUrl(url) {
+      const s = String(url ?? "").trim();
+      if (/^https?:\/\//i.test(s) || s.startsWith("./") || s.startsWith("/")) return s;
+      return FALLBACK_IMG;
+    }
+
+    function formatMoney(amount, currency = "PKR") {
+      const num = Number(amount || 0);
+      const formatted = Number.isInteger(num)
+        ? num.toLocaleString()
+        : num.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const map = { USD: "$", PKR: "Rs ", EUR: "€", GBP: "£" };
+      const prefix = map[currency] || (currency + " ");
+      return prefix + formatted;
+    }
+
+    function showToast(msg) {
+      $("toastText").textContent = msg;
+      $("toast").classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => $("toast").classList.add("hidden"), 2500);
+    }
+
+    function syncOverlayLock() {
+      const anyOpen =
+        !$("sidebarDrawer").classList.contains("hidden") ||
+        !$("productModal").classList.contains("hidden") ||
+        !$("cartDrawer").classList.contains("hidden");
+      document.body.classList.toggle("overlay-open", anyOpen);
+    }
+
+    // ----- Cart Persistence -----
+    function loadCart() {
+      try {
+        const raw = localStorage.getItem(CART_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(parsed)) return [];
+        return parsed.filter((it) => it && typeof it === "object" && it.productId).map((it) => ({
+          ...it,
+          currency: String(it.currency || "PKR"),
+          price: Math.max(0, Number(it.price || 0) || 0),
+          bulkPrice: (it.bulkPrice !== null && it.bulkPrice !== undefined && it.bulkPrice !== "") ? Math.max(0, Number(it.bulkPrice) || 0) : null,
+          minBulkQty: parseInt(it.minBulkQty, 10) > 0 ? parseInt(it.minBulkQty, 10) : 50,
+          appliedPrice: Math.max(0, Number(it.appliedPrice || it.price || 0) || 0),
+          quantity: Math.max(1, parseInt(it.quantity, 10) || 1)
+        }));
+      } catch {
+        return [];
+      }
+    }
+
+    function saveCart() {
+      try {
+        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+      } catch {
+        // Ignore storage quota errors
+      }
+    }
+
+    function calcAppliedPrice(item, orderType, qty) {
+      if (orderType === "Bulk" && item.bulkPrice !== null && qty >= item.minBulkQty) {
+        return item.bulkPrice;
+      }
+      return item.price;
+    }
+
+    function getCartTotals() {
+      const byCurrency = {};
+      let totalLines = cart.length;
+      cart.forEach((it) => {
+        const cur = it.currency || "PKR";
+        const lineTotal = Number(it.appliedPrice || 0) * Number(it.quantity || 1);
+        byCurrency[cur] = (byCurrency[cur] || 0) + lineTotal;
+      });
+      const currencies = Object.keys(byCurrency);
+      const display = currencies.length === 0
+        ? "Rs 0"
+        : currencies.map((c) => formatMoney(byCurrency[c], c)).join(" + ");
+      return { byCurrency, currencies, display, totalLines };
+    }
+
+    function updateCartBadges() {
+      const count = cart.length;
+      $("topCartBadge").textContent = count > 99 ? "99+" : String(count);
+      $("cartDrawerCount").textContent = String(count);
+      const botBadge = $("bottomCartBadge");
+      botBadge.textContent = count > 99 ? "99+" : String(count);
+      botBadge.classList.toggle("hidden", count === 0);
+    }
+
+    // ----- Live Firebase Normalization -----
+    function normalizeCategories(raw) {
+      if (!raw || typeof raw !== "object") return [];
+      const seen = new Set();
+      const list = [];
+      Object.values(raw).forEach((entry) => {
+        const name = typeof entry === "string"
+          ? entry.trim()
+          : String(entry?.name || "").trim();
+        if (!name) return;
+        const key = name.toLowerCase();
+        if (seen.has(key)) return;
+        seen.add(key);
+        list.push(name);
+      });
+      return list.sort((a, b) => a.localeCompare(b));
+    }
+
+    function normalizeProducts(raw) {
+      if (!raw || typeof raw !== "object") return [];
+      return Object.entries(raw).map(([id, p]) => {
+        let sizes = [];
+        if (Array.isArray(p?.sizes)) {
+          sizes = p.sizes.map((s) => String(s || "").trim()).filter(Boolean);
+        } else if (typeof p?.sizes === "string") {
+          sizes = p.sizes.split(",").map((s) => s.trim()).filter(Boolean);
+        }
+        if (sizes.length === 0) {
+          sizes = ["S", "M", "L", "XL", "XXL"];
+        }
+
+        const hasBulk = p?.bulkPrice !== undefined && p?.bulkPrice !== null && p?.bulkPrice !== "";
+        const parsedMinBulk = parseInt(p?.minBulkQty, 10);
+
+        return {
+          id,
+          title: String(p?.title || p?.name || "Untitled Product").trim(),
+          category: String(p?.category || "General").trim(),
+          currency: String(p?.currency || "PKR").trim(),
+          price: parseFloat(p?.price ?? p?.unitPrice ?? 0) || 0,
+          bulkPrice: hasBulk ? (parseFloat(p.bulkPrice) || 0) : null,
+          minBulkQty: parsedMinBulk > 0 ? parsedMinBulk : 50,
+          sizes,
+          description: String(p?.description || ""),
+          image: String(p?.image || p?.imageUrl || "").trim(),
+          inStock: p?.inStock !== false,
+          featured: Boolean(p?.featured),
+          createdAt: Number(p?.createdAt || p?.updatedAt || 0)
+        };
+      });
+    }
+
+    // Subscribe to /categories
+    onValue(ref(db, "categories"), (snapshot) => {
+      categoriesLoaded = true;
+      categories = normalizeCategories(snapshot.val());
+      renderCategories();
+    }, (err) => {
+      categoriesLoaded = true;
+      showErrorState("Categories error: " + (err?.message || "Connection failed"));
+    });
+
+    // Subscribe to /products
+    onValue(ref(db, "products"), (snapshot) => {
+      productsLoaded = true;
+      $("errorState").classList.add("hidden");
+      products = normalizeProducts(snapshot.val());
+      renderCategories();
+      renderProducts();
+    }, (err) => {
+      productsLoaded = true;
+      showErrorState("Products error: " + (err?.message || "Connection failed"));
+    });
+
+    function showErrorState(msg) {
+      $("loadingState").classList.add("hidden");
+      $("productGrid").classList.add("hidden");
+      $("emptyState").classList.add("hidden");
+      $("errorStateMsg").textContent = msg;
+      $("errorState").classList.remove("hidden");
+    }
+
+    // ----- Render Categories (Top Strip + Sidebar) -----
+    function renderCategories() {
+      const strip = $("categoryStrip");
+      const allBtnActive = activeCategory === "ALL";
+      strip.innerHTML =
+        `<button type="button" data-cat="ALL" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition ${
+          allBtnActive ? "bg-brandOrange-500 text-white shadow-sm" : "bg-slate-100 hover:bg-slate-200 text-slate-700"
+        }">All Products</button>` +
+        categories.map((cat) => {
+          const isActive = activeCategory.toLowerCase() === cat.toLowerCase();
+          return `<button type="button" data-cat="${escapeHtml(cat)}" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition ${
+            isActive ? "bg-brandOrange-500 text-white shadow-sm" : "bg-slate-100 hover:bg-slate-200 text-slate-700"
+          }">${escapeHtml(cat)}</button>`;
+        }).join("");
+
+      const sideList = $("sidebarCategoryList");
+      const allCount = products.length;
+      sideList.innerHTML =
+        `<button type="button" data-side-cat="ALL" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold transition ${
+          allBtnActive ? "bg-brandOrange-50 text-brandOrange-600 font-bold" : "text-slate-700 hover:bg-slate-50"
+        }">
+          <span class="truncate">All Products</span>
+          <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${allCount}</span>
+        </button>` +
+        categories.map((cat) => {
+          const count = products.filter((p) => p.category.toLowerCase() === cat.toLowerCase()).length;
+          const isActive = activeCategory.toLowerCase() === cat.toLowerCase();
+          return `<button type="button" data-side-cat="${escapeHtml(cat)}" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold transition ${
+            isActive ? "bg-brandOrange-50 text-brandOrange-600 font-bold" : "text-slate-700 hover:bg-slate-50"
+          }">
+            <span class="truncate">${escapeHtml(cat)}</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${count}</span>
+          </button>`;
+        }).join("");
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      $("activeCategoryHeading").textContent = cat === "ALL" ? "Products" : cat;
+      renderCategories();
+      renderProducts();
+    }
+
+    $("categoryStrip").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-cat]");
+      if (!btn) return;
+      setCategory(btn.dataset.cat);
+    });
+
+    $("sidebarCategoryList").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-side-cat]");
+      if (!btn) return;
+      setCategory(btn.dataset.sideCat);
+      closeSidebar();
+    });
+
+    // ----- Render Products Grid -----
+    function getFilteredProducts() {
+      const q = searchQuery.trim().toLowerCase();
+      let list = products.filter((p) => {
+        const matchCat = activeCategory === "ALL" || p.category.toLowerCase() === activeCategory.toLowerCase();
+        const matchSearch = !q ||
+          p.title.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          p.description.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      const toSortablePkr = (p) => Number(p.price || 0) * (CURRENCY_TO_PKR[p.currency] || 1);
+      if (sortMode === "price-asc") {
+        list = [...list].sort((a, b) => toSortablePkr(a) - toSortablePkr(b));
+      } else if (sortMode === "price-desc") {
+        list = [...list].sort((a, b) => toSortablePkr(b) - toSortablePkr(a));
+      } else if (sortMode === "featured") {
+        list = [...list].sort((a, b) => (Number(b.featured) - Number(a.featured)) || (b.createdAt - a.createdAt));
+      } else {
+        list = [...list].sort((a, b) => b.createdAt - a.createdAt);
+      }
+      return list;
+    }
+
+    function renderProducts() {
+      if (!productsLoaded) return;
+      $("loadingState").classList.add("hidden");
+
+      const list = getFilteredProducts();
+      $("itemCountBadge").textContent = String(list.length);
+
+      if (list.length === 0) {
+        $("productGrid").classList.add("hidden");
+        $("emptyState").classList.remove("hidden");
+        const hasFilter = activeCategory !== "ALL" || searchQuery.trim().length > 0;
+        $("emptyStateTitle").textContent = hasFilter ? "No matching products" : "No products available yet";
+        $("emptyStateDesc").textContent = hasFilter
+          ? "Try a different keyword or clear your active filter."
+          : "Products added from the admin panel will appear here live.";
+        $("resetFiltersBtn").classList.toggle("hidden", !hasFilter);
+        return;
+      }
+
+      $("emptyState").classList.add("hidden");
+      $("productGrid").classList.remove("hidden");
+
+      $("productGrid").innerHTML = list.map((p) => {
+        let badgeHtml = "";
+        if (!p.inStock) {
+          badgeHtml = `<span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-red-600 text-white text-[9px] font-extrabold uppercase">Out of Stock</span>`;
+        } else if (p.bulkPrice !== null || p.featured) {
+          const pills = [];
+          if (p.featured) pills.push(`<span class="px-1.5 py-0.5 rounded bg-navy-900 text-white text-[9px] font-extrabold uppercase">Featured</span>`);
+          if (p.bulkPrice !== null) pills.push(`<span class="px-1.5 py-0.5 rounded bg-brandOrange-500 text-white text-[9px] font-extrabold uppercase">Bulk</span>`);
+          badgeHtml = `<div class="absolute top-1.5 left-1.5 flex flex-wrap gap-1">${pills.join("")}</div>`;
+        }
+
+        return `
+          <article
+            data-product-id="${escapeHtml(p.id)}"
+            role="button"
+            tabindex="0"
+            class="product-card bg-white rounded-xl border border-slate-200/80 shadow-sm hover:shadow-md hover:border-brandOrange-500/50 transition overflow-hidden flex flex-col cursor-pointer min-w-0 active:scale-[0.99]"
+          >
+            <!-- Uncropped Square Image Box -->
+            <div class="aspect-square w-full bg-white flex items-center justify-center p-1.5 relative border-b border-slate-100">
+              <img
+                src="${escapeHtml(safeImageUrl(p.image))}"
+                alt="${escapeHtml(p.title)}"
+                loading="lazy"
+                class="w-full h-full object-contain"
+                onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src=window.__ME_FALLBACK_IMG__;}"
+              />
+              ${badgeHtml}
+            </div>
+
+            <!-- Compact Card Body -->
+            <div class="p-2.5 flex-1 flex flex-col min-w-0">
+              <h3 class="text-[13px] font-semibold text-slate-800 line-clamp-2 leading-snug min-h-[34px] break-anywhere">
+                ${escapeHtml(p.title)}
+              </h3>
+              <p class="text-[15px] font-extrabold text-brandOrange-600 mt-1 leading-tight truncate">
+                ${escapeHtml(formatMoney(p.price, p.currency))}
+              </p>
+              ${p.bulkPrice !== null ? `
+                <p class="text-[10px] font-semibold text-slate-500 truncate mt-0.5">
+                  Bulk: ${escapeHtml(formatMoney(p.bulkPrice, p.currency))} (${p.minBulkQty}+)
+                </p>
+              ` : ""}
+              <div class="mt-auto pt-2 flex items-center justify-between gap-1 min-w-0">
+                <span class="text-[11px] text-slate-400 truncate">${escapeHtml(p.category)}</span>
+                <span class="text-[10px] font-bold text-brandOrange-600 shrink-0">View / Buy</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    $("productGrid").addEventListener("click", (e) => {
+      const card = e.target.closest("article[data-product-id]");
+      if (!card) return;
+      openProductModal(card.dataset.productId);
+    });
+
+    $("productGrid").addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        const card = e.target.closest("article[data-product-id]");
+        if (!card) return;
+        e.preventDefault();
+        openProductModal(card.dataset.productId);
+      }
+    });
+
+    // ----- Search & Sort Controls -----
+    $("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      $("clearSearchBtn").classList.toggle("hidden", searchQuery.length === 0);
+      renderProducts();
+    });
+
+    $("clearSearchBtn").addEventListener("click", () => {
+      searchQuery = "";
+      $("searchInput").value = "";
+      $("clearSearchBtn").classList.add("hidden");
+      renderProducts();
+    });
+
+    $("sortSelect").addEventListener("change", (e) => {
+      sortMode = e.target.value;
+      renderProducts();
+    });
+
+    function resetAllFiltersAndScroll() {
+      searchQuery = "";
+      $("searchInput").value = "";
+      $("clearSearchBtn").classList.add("hidden");
+      sortMode = "latest";
+      $("sortSelect").value = "latest";
+      setCategory("ALL");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    $("resetFiltersBtn").addEventListener("click", resetAllFiltersAndScroll);
+    $("brandLogoBtn").addEventListener("click", resetAllFiltersAndScroll);
+    $("bottomHomeBtn").addEventListener("click", resetAllFiltersAndScroll);
+
+    // ----- Sidebar Controls -----
+    function openSidebar() {
+      $("sidebarDrawer").classList.remove("hidden");
+      syncOverlayLock();
+    }
+
+    function closeSidebar() {
+      $("sidebarDrawer").classList.add("hidden");
+      syncOverlayLock();
+    }
+
+    $("openSidebarBtn").addEventListener("click", openSidebar);
+    $("bottomCategoriesBtn").addEventListener("click", openSidebar);
+    $("closeSidebarBtn").addEventListener("click", closeSidebar);
+    $("sidebarBackdrop").addEventListener("click", closeSidebar);
+
+    // ----- Product Detail Modal -----
+    function openProductModal(productId) {
+      const p = products.find((item) => item.id === productId);
+      if (!p) return;
+
+      activeProduct = p;
+      modalSize = p.sizes[0] || "M";
+      modalOrderType = "Short";
+      modalQty = 1;
+
+      const imgEl = $("modalImage");
+      imgEl.src = safeImageUrl(p.image);
+      imgEl.alt = p.title;
+      imgEl.onerror = () => { imgEl.onerror = null; imgEl.src = FALLBACK_IMG; };
+
+      $("modalCategory").textContent = p.category;
+      $("modalTitle").textContent = p.title;
+      $("modalUnitPrice").textContent = formatMoney(p.price, p.currency);
+
+      const stockBadge = $("modalStockBadge");
+      if (p.inStock) {
+        stockBadge.textContent = "In Stock";
+        stockBadge.className = "px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold";
+      } else {
+        stockBadge.textContent = "Out of Stock";
+        stockBadge.className = "px-2.5 py-0.5 rounded-full bg-red-50 text-red-700 text-[11px] font-bold";
+      }
+
+      if (p.bulkPrice !== null) {
+        $("modalBulkCallout").textContent = `Bulk rate: ${formatMoney(p.bulkPrice, p.currency)}/pc on ${p.minBulkQty}+ pcs`;
+        $("modalBulkCallout").classList.remove("hidden");
+      } else {
+        $("modalBulkCallout").classList.add("hidden");
+      }
+
+      if (p.description) {
+        $("modalDescription").textContent = p.description;
+        $("modalDescWrap").classList.remove("hidden");
+      } else {
+        $("modalDescWrap").classList.add("hidden");
+      }
+
+      $("orderTypeBulkBtn").textContent = p.bulkPrice !== null ? `Bulk (${p.minBulkQty}+)` : `Bulk (${p.minBulkQty}+ • Quote)`;
+      $("modalNotesInput").value = "";
+      $("modalQtyInput").value = "1";
+
+      const addBtn = $("modalAddToCartBtn");
+      addBtn.disabled = !p.inStock;
+      addBtn.textContent = p.inStock ? "Add to Cart" : "Out of Stock";
+
+      renderModalSizes();
+      updateModalPricing();
+
+      $("productModal").classList.remove("hidden");
+      syncOverlayLock();
+    }
+
+    function closeProductModal() {
+      $("productModal").classList.add("hidden");
+      activeProduct = null;
+      syncOverlayLock();
+    }
+
+    $("closeProductModalBtn").addEventListener("click", closeProductModal);
+    $("productModalBackdrop").addEventListener("click", closeProductModal);
+
+    function renderModalSizes() {
+      if (!activeProduct) return;
+      $("modalSizes").innerHTML = activeProduct.sizes.map((sz) => {
+        const active = sz === modalSize;
+        return `<button type="button" data-size="${escapeHtml(sz)}" class="min-w-[42px] px-3 py-1.5 rounded-lg border text-xs font-extrabold transition ${
+          active ? "bg-navy-900 text-white border-navy-900" : "bg-white text-slate-700 border-slate-300 hover:border-slate-400"
+        }">${escapeHtml(sz)}</button>`;
+      }).join("");
+    }
+
+    $("modalSizes").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-size]");
+      if (!btn) return;
+      modalSize = btn.dataset.size;
+      renderModalSizes();
+    });
+
+    function updateModalPricing() {
+      if (!activeProduct) return;
+      const isShort = modalOrderType === "Short";
+
+      $("orderTypeShortBtn").className = `py-2 px-2 rounded-lg text-xs font-extrabold transition ${
+        isShort ? "bg-navy-900 text-white shadow-sm" : "text-slate-700 hover:bg-white/60"
+      }`;
+      $("orderTypeBulkBtn").className = `py-2 px-2 rounded-lg text-xs font-extrabold transition ${
+        !isShort ? "bg-brandOrange-500 text-white shadow-sm" : "text-slate-700 hover:bg-white/60"
+      }`;
+
+      const appliedPrice = calcAppliedPrice(activeProduct, modalOrderType, modalQty);
+      const subtotal = appliedPrice * modalQty;
+      $("modalSubtotal").textContent = formatMoney(subtotal, activeProduct.currency);
+
+      const hint = $("modalBulkHint");
+      if (modalOrderType === "Bulk") {
+        if (activeProduct.bulkPrice !== null) {
+          if (modalQty >= activeProduct.minBulkQty) {
+            hint.textContent = `Bulk rate applied: ${formatMoney(activeProduct.bulkPrice, activeProduct.currency)}/pc`;
+            hint.className = "text-[11px] font-bold text-emerald-600 -mt-2";
+          } else {
+            hint.textContent = `Order ${activeProduct.minBulkQty}+ pcs to unlock ${formatMoney(activeProduct.bulkPrice, activeProduct.currency)}/pc`;
+            hint.className = "text-[11px] font-semibold text-brandOrange-600 -mt-2";
+          }
+        } else {
+          hint.textContent = `No fixed bulk discount set — custom quote available on WhatsApp for ${activeProduct.minBulkQty}+ pcs.`;
+          hint.className = "text-[11px] font-semibold text-slate-500 -mt-2";
+        }
+      } else if (activeProduct.bulkPrice !== null && modalQty >= activeProduct.minBulkQty) {
+        hint.textContent = `Tip: Switch to Bulk (${activeProduct.minBulkQty}+) to get ${formatMoney(activeProduct.bulkPrice, activeProduct.currency)}/pc!`;
+        hint.className = "text-[11px] font-bold text-brandOrange-600 -mt-2";
+      } else {
+        hint.className = "hidden";
+      }
+    }
+
+    $("orderTypeShortBtn").addEventListener("click", () => {
+      modalOrderType = "Short";
+      modalQty = 1;
+      $("modalQtyInput").value = "1";
+      updateModalPricing();
+    });
+
+    $("orderTypeBulkBtn").addEventListener("click", () => {
+      if (!activeProduct) return;
+      modalOrderType = "Bulk";
+      if (modalQty < activeProduct.minBulkQty) {
+        modalQty = activeProduct.minBulkQty;
+        $("modalQtyInput").value = String(modalQty);
+      }
+      updateModalPricing();
+    });
+
+    $("modalQtyMinusBtn").addEventListener("click", () => {
+      modalQty = Math.max(1, modalQty - 1);
+      $("modalQtyInput").value = String(modalQty);
+      updateModalPricing();
+    });
+
+    $("modalQtyPlusBtn").addEventListener("click", () => {
+      modalQty = modalQty + 1;
+      $("modalQtyInput").value = String(modalQty);
+      updateModalPricing();
+    });
+
+    $("modalQtyInput").addEventListener("input", (e) => {
+      const val = parseInt(e.target.value, 10);
+      modalQty = val > 0 ? val : 1;
+      updateModalPricing();
+    });
+
+    $("modalQtyInput").addEventListener("blur", (e) => {
+      const val = parseInt(e.target.value, 10);
+      modalQty = val > 0 ? val : 1;
+      e.target.value = String(modalQty);
+      updateModalPricing();
+    });
+
+    $("modalAddToCartBtn").addEventListener("click", () => {
+      if (!activeProduct || !activeProduct.inStock) return;
+      const qty = Math.max(1, parseInt($("modalQtyInput").value, 10) || 1);
+      const notes = $("modalNotesInput").value.trim();
+      const appliedPrice = calcAppliedPrice(activeProduct, modalOrderType, qty);
+
+      // Merge identical product + size + orderType + notes
+      const existing = cart.find((it) =>
+        it.productId === activeProduct.id &&
+        it.size === modalSize &&
+        it.orderType === modalOrderType &&
+        (it.notes || "") === notes
+      );
+
+      if (existing) {
+        existing.quantity += qty;
+        existing.appliedPrice = calcAppliedPrice(existing, existing.orderType, existing.quantity);
+      } else {
+        cart.push({
+          cartKey: `${activeProduct.id}_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
+          productId: activeProduct.id,
+          title: activeProduct.title,
+          category: activeProduct.category,
+          currency: activeProduct.currency,
+          price: activeProduct.price,
+          bulkPrice: activeProduct.bulkPrice,
+          minBulkQty: activeProduct.minBulkQty,
+          appliedPrice,
+          size: modalSize,
+          orderType: modalOrderType,
+          quantity: qty,
+          notes,
+          image: activeProduct.image
+        });
+      }
+
+      saveCart();
+      updateCartBadges();
+      closeProductModal();
+      showToast("Added to cart!");
+    });
+
+    // ----- Cart Drawer & Checkout -----
+    function showCartStep(step) {
+      $("cartStepItems").classList.toggle("hidden", step !== "items");
+      $("checkoutForm").classList.toggle("hidden", step !== "checkout");
+      $("cartStepConfirmed").classList.toggle("hidden", step !== "confirmed");
+
+      if (step === "items") $("cartDrawerTitle").textContent = "Shopping Cart";
+      else if (step === "checkout") $("cartDrawerTitle").textContent = "Shipping Details";
+      else $("cartDrawerTitle").textContent = "Order Confirmed";
+    }
+
+    function openCartDrawer(step = "items") {
+      renderCartItems();
+      showCartStep(step);
+      $("checkoutError").classList.add("hidden");
+      $("cartDrawer").classList.remove("hidden");
+      syncOverlayLock();
+    }
+
+    function closeCartDrawer() {
+      $("cartDrawer").classList.add("hidden");
+      syncOverlayLock();
+    }
+
+    $("openCartTopBtn").addEventListener("click", () => openCartDrawer("items"));
+    $("bottomCartBtn").addEventListener("click", () => openCartDrawer("items"));
+    $("closeCartBtn").addEventListener("click", closeCartDrawer);
+    $("cartBackdrop").addEventListener("click", closeCartDrawer);
+    $("continueShoppingBtn").addEventListener("click", closeCartDrawer);
+
+    function renderCartItems() {
+      const container = $("cartItemsList");
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4 space-y-2">
+            <div class="w-14 h-14 rounded-full bg-slate-100 flex items-center justify-center text-slate-400">
+              <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+              </svg>
+            </div>
+            <p class="text-sm font-extrabold text-navy-900">Your cart is empty</p>
+            <p class="text-xs text-slate-500">Tap any product to select size and quantity.</p>
+          </div>
+        `;
+        $("cartItemsFooter").classList.add("hidden");
+        return;
+      }
+
+      container.innerHTML = cart.map((it) => {
+        const lineSubtotal = Number(it.appliedPrice || 0) * Number(it.quantity || 1);
+        return `
+          <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex gap-2.5 min-w-0">
+            <div class="w-16 h-16 rounded-lg bg-white border border-slate-100 p-1 shrink-0 flex items-center justify-center">
+              <img
+                src="${escapeHtml(safeImageUrl(it.image))}"
+                alt="${escapeHtml(it.title)}"
+                class="w-full h-full object-contain"
+                onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src=window.__ME_FALLBACK_IMG__;}"
+              />
+            </div>
+
+            <div class="flex-1 min-w-0">
+              <div class="flex items-start justify-between gap-2">
+                <h4 class="text-xs font-bold text-navy-900 line-clamp-2 break-anywhere">${escapeHtml(it.title)}</h4>
+                <button
+                  type="button"
+                  data-remove-key="${escapeHtml(it.cartKey)}"
+                  aria-label="Remove item"
+                  class="text-slate-400 hover:text-red-600 text-base leading-none font-bold px-1 shrink-0"
+                >&times;</button>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1 mt-1">
+                <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-bold">${escapeHtml(it.size)}</span>
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${
+                  it.orderType === "Bulk" ? "bg-brandOrange-50 text-brandOrange-600" : "bg-navy-900 text-white"
+                }">${escapeHtml(it.orderType)}</span>
+                <span class="text-[10px] text-slate-500">${escapeHtml(formatMoney(it.appliedPrice, it.currency))}/pc</span>
+              </div>
+
+              ${it.notes ? `<p class="text-[10px] text-slate-500 mt-1 break-anywhere">Note: ${escapeHtml(it.notes)}</p>` : ""}
+
+              <div class="mt-2 flex items-center justify-between gap-2">
+                <div class="inline-flex items-center border border-slate-200 rounded-lg overflow-hidden">
+                  <button type="button" data-qty-minus="${escapeHtml(it.cartKey)}" class="w-8 h-8 bg-slate-50 hover:bg-slate-100 font-bold text-xs text-slate-800">&minus;</button>
+                  <input type="number" min="1" value="${it.quantity}" data-qty-input="${escapeHtml(it.cartKey)}" aria-label="Item quantity" class="w-16 h-8 px-1 text-center text-xs font-extrabold text-navy-900 bg-white border-x border-slate-200 focus:outline-none focus:ring-2 focus:ring-brandOrange-500" />
+                  <button type="button" data-qty-plus="${escapeHtml(it.cartKey)}" class="w-8 h-8 bg-slate-50 hover:bg-slate-100 font-bold text-xs text-slate-800">+</button>
+                </div>
+                <span class="text-xs font-extrabold text-brandOrange-600">${escapeHtml(formatMoney(lineSubtotal, it.currency))}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const totals = getCartTotals();
+      $("cartGrandTotal").textContent = totals.display;
+      $("checkoutTotalDisplay").textContent = totals.display;
+      $("cartItemsFooter").classList.remove("hidden");
+    }
+
+    $("cartItemsList").addEventListener("click", (e) => {
+      const remBtn = e.target.closest("button[data-remove-key]");
+      if (remBtn) {
+        const key = remBtn.dataset.removeKey;
+        cart = cart.filter((it) => it.cartKey !== key);
+        saveCart();
+        updateCartBadges();
+        renderCartItems();
+        return;
+      }
+
+      const minusBtn = e.target.closest("button[data-qty-minus]");
+      if (minusBtn) {
+        const item = cart.find((it) => it.cartKey === minusBtn.dataset.qtyMinus);
+        if (!item) return;
+        if (item.quantity > 1) {
+          item.quantity -= 1;
+          item.appliedPrice = calcAppliedPrice(item, item.orderType, item.quantity);
+          saveCart();
+          updateCartBadges();
+          renderCartItems();
+        }
+        return;
+      }
+
+      const plusBtn = e.target.closest("button[data-qty-plus]");
+      if (plusBtn) {
+        const item = cart.find((it) => it.cartKey === plusBtn.dataset.qtyPlus);
+        if (!item) return;
+        item.quantity += 1;
+        item.appliedPrice = calcAppliedPrice(item, item.orderType, item.quantity);
+        saveCart();
+        updateCartBadges();
+        renderCartItems();
+      }
+    });
+
+    $("cartItemsList").addEventListener("change", (e) => {
+      const qtyInput = e.target.closest("input[data-qty-input]");
+      if (!qtyInput) return;
+      const item = cart.find((it) => it.cartKey === qtyInput.dataset.qtyInput);
+      if (!item) return;
+      const parsed = parseInt(qtyInput.value, 10);
+      item.quantity = parsed > 0 ? parsed : 1;
+      item.appliedPrice = calcAppliedPrice(item, item.orderType, item.quantity);
+      saveCart();
+      updateCartBadges();
+      renderCartItems();
+    });
+
+    $("proceedCheckoutBtn").addEventListener("click", () => {
+      if (cart.length === 0) return;
+      const totals = getCartTotals();
+      $("checkoutTotalDisplay").textContent = totals.display;
+      $("checkoutError").classList.add("hidden");
+      showCartStep("checkout");
+    });
+
+    $("backToCartBtn").addEventListener("click", () => showCartStep("items"));
+
+    // ----- Checkout Submit: Save to Firebase /orders + WhatsApp -----
+    $("checkoutForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $("checkoutError").classList.add("hidden");
+
+      const showErr = (msg) => {
+        $("checkoutError").textContent = msg;
+        $("checkoutError").classList.remove("hidden");
+      };
+
+      if (cart.length === 0) return showErr("Your cart is empty.");
+
+      const customerName = $("custName").value.trim();
+      const email = $("custEmail").value.trim();
+      const phone = $("custPhone").value.trim();
+      const country = $("custCountry").value.trim();
+      const city = $("custCity").value.trim();
+      const address = $("custAddress").value.trim();
+      const notes = $("custNotes").value.trim();
+
+      if (!customerName) return showErr("Please enter your full name.");
+      if (!email || !email.includes("@")) return showErr("Please enter a valid email address.");
+      if (!phone) return showErr("Please enter your phone / WhatsApp number.");
+      if (!country) return showErr("Please enter your country.");
+      if (!city) return showErr("Please enter your city.");
+      if (!address) return showErr("Please enter your complete shipping address.");
+
+      const totals = getCartTotals();
+      const orderId = `ME-${String(Date.now()).slice(-6)}-${Math.floor(100 + Math.random() * 900)}`;
+
+      const orderPayload = {
+        orderId,
+        customerName,
+        email,
+        phone,
+        country,
+        city,
+        address,
+        notes,
+        items: cart.map((it) => ({
+          productId: it.productId,
+          title: it.title,
+          category: it.category,
+          size: it.size,
+          orderType: it.orderType,
+          quantity: it.quantity,
+          price: it.appliedPrice,
+          currency: it.currency,
+          notes: it.notes || "",
+          image: it.image || ""
+        })),
+        currency: totals.currencies.length === 1 ? totals.currencies[0] : "MIXED",
+        total: totals.currencies.length === 1 ? Number(totals.byCurrency[totals.currencies[0]].toFixed(2)) : null,
+        totalDisplay: totals.display,
+        status: "Pending",
+        timestamp: Date.now()
+      };
+
+      // Format WhatsApp message
+      const itemLines = cart.map((it, idx) => {
+        const sub = formatMoney(it.appliedPrice * it.quantity, it.currency);
+        const notePart = it.notes ? ` | Note: ${it.notes}` : "";
+        return `${idx + 1}. ${it.title} (${it.size}, ${it.orderType}) x${it.quantity} @ ${formatMoney(it.appliedPrice, it.currency)} = ${sub}${notePart}`;
+      });
+
+      const waMessage = [
+        `*NEW ORDER — Mirza Enterprises*`,
+        `Order ID: ${orderId}`,
+        ``,
+        `*Customer Details:*`,
+        `Name: ${customerName}`,
+        `Phone: ${phone}`,
+        `Email: ${email}`,
+        `Country: ${country}`,
+        `City: ${city}`,
+        `Address: ${address}`,
+        notes ? `Notes: ${notes}` : null,
+        ``,
+        `*Items:*`,
+        ...itemLines,
+        ``,
+        `*Grand Total:* ${totals.display}`
+      ].filter((line) => line !== null).join("\n");
+
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMessage)}`;
+
+      const btn = $("placeOrderBtn");
+      const originalHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<span class="w-4 h-4 rounded-full border-2 border-white/40 border-t-white animate-spin"></span><span>Placing Order...</span>`;
+
+      try {
+        await set(push(ref(db, "orders")), orderPayload);
+
+        // Clear cart and update UI
+        cart = [];
+        saveCart();
+        updateCartBadges();
+        $("checkoutForm").reset();
+
+        // Populate Confirmed Step
+        $("confirmedOrderId").textContent = orderId;
+        $("confirmedWaLink").href = waUrl;
+        showCartStep("confirmed");
+
+        // Attempt immediate WhatsApp open (fallback button remains prominent on iOS)
+        window.open(waUrl, "_blank", "noopener");
+      } catch (err) {
+        showErr("Could not save order: " + (err?.message || "Please check internet and try again."));
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalHtml;
+      }
+    });
+
+    // ----- Escape Key Closes Active Overlays -----
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      if (!$("productModal").classList.contains("hidden")) closeProductModal();
+      else if (!$("cartDrawer").classList.contains("hidden")) closeCartDrawer();
+      else if (!$("sidebarDrawer").classList.contains("hidden")) closeSidebar();
+    });
+
+    // Init Cart Badges
+    updateCartBadges();
+  </script>
+</body>
+</html>
